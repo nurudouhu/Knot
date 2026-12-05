@@ -1,145 +1,512 @@
-import React, { useState } from 'react';
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>knot - ゆるいつながりの居場所</title>
+  <style>
+    /* 韓国風カフェ・ミニマルカラーパレット */
+    :root {
+      --bg-base: #FAF8F5;        /* 温かみのあるオフホワイト・アイボリー */
+      --bg-card: #FFFFFF;        /* ピュアホワイト */
+      --accent-main: #B09B8C;    /* くすみモカベージュ（メインアクセント） */
+      --accent-hover: #9A8475;   /* 少し濃いモカ */
+      --accent-soft: #F3EFEA;    /* 淡いラテカラー（選択中の背景など） */
+      --text-main: #3E3A36;      /* 柔らかいチャコールブラウン */
+      --text-sub: #8C827A;       /* くすみグレーブラウン */
+      --border-color: #EAE4DC;   /* 優しいベージュの枠線 */
+    }
 
-export default function KnotApp() {
-  const [currentTab, setCurrentTab] = useState('timeline');
-  
-  // タイムライン用の投稿データ
-  const [posts, setPosts] = useState([
-    { id: 1, user: '管理人', content: 'Knotへようこそ！ここはのんびり雑談したり、好きなことを語り合う場所です。', time: '10分前' },
-    { id: 2, user: 'お茶好き', content: '今日入れたほうじ茶が香ばしくて最高でした。みんなは何飲んでる？', time: '3分前' },
-  ]);
-  const [newPost, setNewPost] = useState('');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  // サークルデータ
-  const [circles, setCircles] = useState([
-    { id: 1, name: '深夜の音楽鑑賞会', description: '作業用BGMやおすすめの曲をシェアする部屋', members: 12 },
-    { id: 2, name: 'まったり読書部', description: '今読んでる本や積読の自慢をしよう', members: 8 },
-  ]);
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  // 投稿追加の処理
-  const handlePostSubmit = (e) => {
-    e.preventDefault();
-    if (!newPost.trim()) return;
-    const post = {
-      id: posts.length + 1,
-      user: 'あなた',
-      content: newPost,
-      time: 'たった今',
-    };
-    setPosts([post, ...posts]);
-    setNewPost('');
-  };
+    /* ヘッダー */
+    header {
+      background-color: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-  return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f7f9fa', color: '#333', fontFamily: 'sans-serif' }}>
-      {/* ヘッダー */}
-      <header style={{ backgroundColor: '#fff', borderBottom: '1px solid #e1e8ed', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1 style={{ margin: 0, fontSize: '24px', color: '#2C5E8A' }}>knot</h1>
-        <span style={{ fontSize: '14px', color: '#657786' }}>ゆるいつながりの居場所</span>
-      </header>
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-      {/* メインレイアウト */}
-      <div style={{ display: 'flex', maxWidth: '900px', margin: '0 auto', padding: '24px 16px', gap: '24px' }}>
-        
-        {/* サイドナビゲーション */}
-        <nav style={{ width: '200px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <button 
-            onClick={() => setCurrentTab('timeline')}
-            style={{ padding: '12px 16px', textAlign: 'left', border: 'none', borderRadius: '8px', backgroundColor: currentTab === 'timeline' ? '#e8f0fe' : 'transparent', color: currentTab === 'timeline' ? '#1a73e8' : '#333', cursor: 'pointer', fontWeight: 'bold' }}>
-            🏠 タイムライン
-          </button>
-          <button 
-            onClick={() => setCurrentTab('circles')}
-            style={{ padding: '12px 16px', textAlign: 'left', border: 'none', borderRadius: '8px', backgroundColor: currentTab === 'circles' ? '#e8f0fe' : 'transparent', color: currentTab === 'circles' ? '#1a73e8' : '#333', cursor: 'pointer', fontWeight: 'bold' }}>
-            ⭕ サークル
-          </button>
-          <button 
-            onClick={() => setCurrentTab('chat')}
-            style={{ padding: '12px 16px', textAlign: 'left', border: 'none', borderRadius: '8px', backgroundColor: currentTab === 'chat' ? '#e8f0fe' : 'transparent', color: currentTab === 'chat' ? '#1a73e8' : '#333', cursor: 'pointer', fontWeight: 'bold' }}>
-            💬 チャット
-          </button>
-        </nav>
+    .logo {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+    }
 
-        {/* コンテンツエリア */}
-        <main style={{ flex: 1, backgroundColor: '#fff', borderRadius: '12px', border: '1px solid #e1e8ed', padding: '24px' }}>
-          
-          {/* 1. タイムラインタブ */}
-          {currentTab === 'timeline' && (
-            <div>
-              <h2 style={{ marginTop: 0, fontSize: '18px' }}>ホームタイムライン</h2>
-              <form onSubmit={handlePostSubmit} style={{ marginBottom: '24px' }}>
-                <textarea 
-                  value={newPost}
-                  onChange={(e) => setNewPost(e.target.value)}
-                  placeholder="いまどうしてる？（ゆるにつぶやこう）" 
-                  rows="3"
-                  style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ccd6dd', resize: 'none', boxSizing: 'border-box' }}
-                />
-                <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
-                  <button type="submit" style={{ backgroundColor: '#1a73e8', color: '#fff', border: 'none', padding: '8px 16px', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold' }}>
-                    つぶやく
-                  </button>
-                </div>
-              </form>
+    .tagline {
+      font-size: 12px;
+      color: var(--text-sub);
+      letter-spacing: 0.04em;
+    }
 
-              <div>
-                {posts.map(p => (
-                  <div key={p.id} style={{ borderBottom: '1px solid #f0f4f8', padding: '16px 0' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                      <strong style={{ fontSize: '14px' }}>{p.user}</strong>
-                      <span style={{ fontSize: '12px', color: '#888' }}>{p.time}</span>
-                    </div>
-                    <p style={{ margin: 0, fontSize: '15px', lineHeight: '1.5' }}>{p.content}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+    /* メインコンテナ */
+    .container {
+      max-width: 820px;
+      margin: 32px auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
 
-          {/* 2. サークルタブ */}
-          {currentTab === 'circles' && (
-            <div>
-              <h2 style={{ marginTop: 0, fontSize: '18px' }}>サークル一覧</h2>
-              <p style={{ color: '#666', fontSize: '14px' }}>興味のあるテーマに参加して、仲間とつながろう。</p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '16px' }}>
-                {circles.map(c => (
-                  <div key={c.id} style={{ border: '1px solid #e1e8ed', borderRadius: '8px', padding: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
-                      <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#1a73e8' }}>{c.name}</h3>
-                      <p style={{ margin: 0, color: '#666', fontSize: '14px' }}>{c.description}</p>
-                    </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ display: 'block', fontSize: '12px', color: '#888', marginBottom: '8px' }}>メンバー {c.members}人</span>
-                      <button style={{ backgroundColor: '#fff', border: '1px solid #1a73e8', color: '#1a73e8', padding: '6px 12px', borderRadius: '16px', cursor: 'pointer', fontSize: '12px' }}>参加する</button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+    /* ナビゲーション */
+    nav {
+      width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
-          {/* 3. チャットタブ */}
-          {currentTab === 'chat' && (
-            <div>
-              <h2 style={{ marginTop: 0, fontSize: '18px' }}>雑談ルーム（チャット）</h2>
-              <div style={{ height: '250px', border: '1px solid #e1e8ed', borderRadius: '8px', padding: '16px', overflowY: 'auto', backgroundColor: '#fafbfc', marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ alignSelf: 'flex-start', backgroundColor: '#fff', padding: '8px 12px', borderRadius: '12px', border: '1px solid #e1e8ed', maxWidth: '70%' }}>
-                  <span style={{ fontSize: '11px', color: '#888', display: 'block' }}>お茶好き</span>
-                  こんにちは！気軽にお話ししましょ〜
-                </div>
-                <div style={{ alignSelf: 'flex-end', backgroundColor: '#e8f0fe', padding: '8px 12px', borderRadius: '12px', maxWidth: '70%' }}>
-                  こんにちは！参加しました！
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <input type="text" placeholder="メッセージを入力..." style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #ccd6dd' }} />
-                <button style={{ backgroundColor: '#1a73e8', color: '#fff', border: 'none', padding: '0 16px', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>送信</button>
-              </div>
-            </div>
-          )}
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
 
-        </main>
-      </div>
+    .nav-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* コンテンツカード */
+    main {
+      flex: 1;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(62, 58, 54, 0.03);
+      min-height: 450px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    /* 投稿フォーム */
+    .post-form {
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      resize: none;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent-main);
+      background-color: var(--bg-card);
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-main);
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* タイムライン投稿リスト */
+    .post-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .post-user {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .post-time {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .post-content {
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    /* サークル一覧 */
+    .circle-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-base);
+    }
+
+    .circle-info h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .circle-info p {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .circle-action {
+      text-align: right;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+
+    .member-count {
+      display: block;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent-main);
+      color: var(--accent-main);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover, .btn-outline.joined {
+      background-color: var(--accent-main);
+      color: #fff;
+    }
+
+    /* チャットエリア */
+    .chat-box {
+      height: 280px;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      max-width: 72%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .msg.other {
+      align-self: flex-start;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .msg.me {
+      align-self: flex-end;
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .msg-sender {
+      display: block;
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 13px;
+      outline: none;
+      color: var(--text-main);
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--accent-main);
+      background-color: var(--bg-card);
+    }
+
+    /* タブ切り替え用 */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 640px) {
+      .container {
+        flex-direction: column;
+        margin: 16px auto;
+        gap: 16px;
+      }
+      nav {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .nav-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">knot</div>
+      <div class="tagline">ゆるいつながりの居場所</div>
     </div>
-  );
-}
+  </header>
+
+  <div class="container">
+    <!-- 左メニュー -->
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('timeline', this)">タイムライン</button>
+      <button class="nav-btn" onclick="switchTab('circles', this)">サークル</button>
+      <button class="nav-btn" onclick="switchTab('chat', this)">チャット</button>
+    </nav>
+
+    <!-- メイン画面 -->
+    <main>
+      <!-- 1. タイムライン -->
+      <section id="timeline" class="tab-content active">
+        <h2>ホーム</h2>
+        <div class="post-form">
+          <textarea id="postInput" rows="3" placeholder="いまどうしてる？（ゆるくつぶやこう）"></textarea>
+          <div class="form-footer">
+            <button class="btn-primary" onclick="addPost()">つぶやく</button>
+          </div>
+        </div>
+        <div id="postList">
+          <div class="post-item">
+            <div class="post-header">
+              <span class="post-user">お茶好き</span>
+              <span class="post-time">3分前</span>
+            </div>
+            <div class="post-content">今日入れたほうじ茶ラテが香ばしくて最高でした。みんなは何飲んでる？</div>
+          </div>
+          <div class="post-item">
+            <div class="post-header">
+              <span class="post-user">管理人</span>
+              <span class="post-time">10分前</span>
+            </div>
+            <div class="post-content">knotへようこそ。ここはのんびり雑談したり、好きなことを語り合う場所です。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. サークル -->
+      <section id="circles" class="tab-content">
+        <h2>サークル</h2>
+        <div class="circle-card">
+          <div class="circle-info">
+            <h3>深夜の音楽鑑賞会</h3>
+            <p>作業用BGMやおすすめの曲をシェアする部屋</p>
+          </div>
+          <div class="circle-action">
+            <span class="member-count">12人参加中</span>
+            <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
+          </div>
+        </div>
+        <div class="circle-card">
+          <div class="circle-info">
+            <h3>まったり読書部</h3>
+            <p>今読んでる本や積読の自慢をしよう</p>
+          </div>
+          <div class="circle-action">
+            <span class="member-count">8人参加中</span>
+            <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
+          </div>
+        </div>
+        <div class="circle-card">
+          <div class="circle-info">
+            <h3>おうちカフェ記録</h3>
+            <p>お気に入りのマグカップやスイーツの話</p>
+          </div>
+          <div class="circle-action">
+            <span class="member-count">15人参加中</span>
+            <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. チャット -->
+      <section id="chat" class="tab-content">
+        <h2>雑談ルーム</h2>
+        <div class="chat-box" id="chatBox">
+          <div class="msg other">
+            <span class="msg-sender">お茶好き</span>
+            こんにちは！気軽にお話ししましょ〜
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="メッセージを入力..." onkeypress="if(event.key==='Enter') sendMessage()">
+          <button class="btn-primary" onclick="sendMessage()">送信</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // タブ切り替え
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 短文投稿の追加
+    function addPost() {
+      const input = document.getElementById('postInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const postList = document.getElementById('postList');
+      const newPost = document.createElement('div');
+      newPost.className = 'post-item';
+      newPost.innerHTML = `
+        <div class="post-header">
+          <span class="post-user">あなた</span>
+          <span class="post-time">たった今</span>
+        </div>
+        <div class="post-content">${escapeHTML(text)}</div>
+      `;
+      postList.prepend(newPost);
+      input.value = '';
+    }
+
+    // サークル参加ボタン切り替え
+    function toggleJoin(btn) {
+      if (btn.classList.contains('joined')) {
+        btn.classList.remove('joined');
+        btn.textContent = '参加する';
+      } else {
+        btn.classList.add('joined');
+        btn.textContent = '参加中';
+      }
+    }
+
+    // チャット送信
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatBox = document.getElementById('chatBox');
+      const newMsg = document.createElement('div');
+      newMsg.className = 'msg me';
+      newMsg.textContent = text;
+      chatBox.appendChild(newMsg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      input.value = '';
+    }
+
+    // HTMLタグ無効化（セキュリティ対策）
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
