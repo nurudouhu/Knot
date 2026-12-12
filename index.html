@@ -7,7 +7,6 @@
   <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
-    /* カジュアルポップ・カラーパレット */
     :root {
       --bg-base: #F8FAFC;
       --bg-card: #FFFFFF;
@@ -20,7 +19,8 @@
       --accent-pink: #FB7185;
       --accent-mint: #34D399;
       --text-main: #334155;
-      --text-sub: #94A3B8;
+      --text-sub: #64748B;
+      --text-muted: #94A3B8;
       --border-color: #E2E8F0;
     }
 
@@ -41,9 +41,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* =========================================
-       オープニング・タイピング演出（白背景）
-       ========================================= */
+    /* オープニング・タイピング演出 */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -73,7 +71,6 @@
       min-height: 60px;
     }
 
-    /* 縦長のタイピングカーソル */
     .typing-caret {
       display: inline-block;
       width: 3px;
@@ -108,9 +105,7 @@
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
-    /* =========================================
-       初回オンボーディング（お名前・初期設定）
-       ========================================= */
+    /* 初回オンボーディング */
     #onboardingScreen {
       display: none;
       position: fixed;
@@ -200,11 +195,9 @@
       color: #0284C7;
     }
 
-    /* =========================================
-       メインアプリUI
-       ========================================= */
+    /* ヘッダー */
     header {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
       padding: 12px 16px;
@@ -214,6 +207,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
 
     .logo {
@@ -228,6 +228,25 @@
       color: var(--text-sub);
     }
 
+    .header-auth-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .header-auth-btn.signed-in {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: #0284C7;
+    }
+
+    /* メインコンテナ */
     .container {
       width: 100%;
       max-width: 500px;
@@ -279,6 +298,7 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.04);
     }
 
+    /* 投稿フォーム */
     .post-form {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -299,7 +319,7 @@
     }
 
     textarea::placeholder {
-      color: var(--text-sub);
+      color: var(--text-muted);
     }
 
     .form-footer {
@@ -309,18 +329,24 @@
       border-top: 1px solid var(--border-color);
       padding-top: 8px;
       margin-top: 8px;
+      gap: 8px;
     }
 
-    .hint-text {
+    .char-counter {
       font-size: 11px;
+      font-weight: 700;
       color: var(--text-sub);
+    }
+
+    .char-counter.over {
+      color: #EF4444;
     }
 
     .btn-primary {
       background-color: var(--accent-orange);
       color: #fff;
       border: none;
-      padding: 8px 18px;
+      padding: 7px 18px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
@@ -329,6 +355,11 @@
 
     .btn-primary:active {
       background-color: var(--accent-orange-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .btn-blue {
@@ -369,10 +400,12 @@
       height: 34px;
       border-radius: 50%;
       background-color: var(--accent-blue-soft);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 12px;
+      font-weight: 800;
       flex-shrink: 0;
       overflow: hidden;
       border: 1px solid var(--border-color);
@@ -405,7 +438,7 @@
     .btn-follow {
       background: transparent;
       border: 1px solid var(--accent-blue);
-      color: var(--accent-blue);
+      color: #0284C7;
       font-size: 11px;
       font-weight: 700;
       padding: 3px 10px;
@@ -422,11 +455,15 @@
       background: transparent;
       border: none;
       color: var(--text-sub);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       padding: 2px 6px;
       cursor: pointer;
       border-radius: 8px;
+    }
+
+    .btn-more:hover {
+      background: var(--bg-base);
     }
 
     .more-dropdown {
@@ -469,6 +506,10 @@
       color: #EF4444;
     }
 
+    .more-item:hover {
+      background: var(--bg-base);
+    }
+
     .post-content {
       font-size: 14px;
       white-space: pre-wrap;
@@ -477,7 +518,7 @@
     }
 
     .hashtag {
-      color: var(--accent-blue);
+      color: #0284C7;
       font-weight: 700;
       cursor: pointer;
     }
@@ -494,7 +535,7 @@
       background: #F8FAFC;
       border: 1px solid var(--border-color);
       color: var(--text-sub);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 14px;
       font-size: 11px;
       font-weight: 700;
@@ -507,7 +548,7 @@
     .action-btn.yoki-active {
       background: var(--accent-orange-soft);
       border-color: var(--accent-orange);
-      color: var(--accent-orange);
+      color: #C2410C;
     }
 
     .action-btn.save-active {
@@ -598,6 +639,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .circle-header-bar {
@@ -652,6 +694,15 @@
       flex-shrink: 0;
     }
 
+    .official-text-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: #059669;
+      background: #D1FAE5;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
     .circle-info p {
       font-size: 12px;
       color: var(--text-sub);
@@ -667,7 +718,7 @@
     .btn-outline {
       background-color: transparent;
       border: 1px solid var(--accent-blue);
-      color: var(--accent-blue);
+      color: #0284C7;
       padding: 5px 12px;
       border-radius: 16px;
       font-size: 11px;
@@ -721,6 +772,7 @@
       padding: 10px 14px;
       border-radius: 14px;
       font-size: 13px;
+      word-break: break-word;
     }
 
     .msg.other {
@@ -768,15 +820,13 @@
       font-size: 13px;
     }
 
-    .notif-icon {
-      font-size: 16px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .notif-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
       background: var(--accent-orange-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: #C2410C;
       flex-shrink: 0;
     }
 
@@ -800,10 +850,12 @@
       height: 60px;
       border-radius: 50%;
       background: var(--accent-orange-soft);
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 18px;
+      font-weight: 800;
       overflow: hidden;
       border: 2px solid var(--border-color);
       flex-shrink: 0;
@@ -837,6 +889,32 @@
       color: var(--text-main);
       font-size: 14px;
       margin-right: 4px;
+    }
+
+    .account-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .account-status-text {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .btn-google {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .edit-form {
@@ -912,6 +990,7 @@
       border: 1px dashed var(--border-color);
     }
 
+    /* ボトムナビ（ポップなカラフル記号SVG） */
     nav {
       position: fixed;
       bottom: 0;
@@ -1022,46 +1101,45 @@
 </head>
 <body onclick="closeAllDropdowns()">
 
-  <!-- 1. オープニング・タイピング演出 -->
+  <!-- オープニング・タイピング演出 -->
   <div id="splashScreen" onclick="startTypingSequence()">
     <div class="typing-stage">
       <span id="typedLogoText"></span><span class="typing-caret" id="typingCaret"></span>
     </div>
-    <div class="splash-prompt" id="splashPrompt">タップして knot をひらく ⌨️</div>
+    <div class="splash-prompt" id="splashPrompt">TAP TO OPEN knot</div>
   </div>
 
-  <!-- 2. 初回オンボーディング（お名前・初期設定） -->
+  <!-- 初回オンボーディング -->
   <div id="onboardingScreen">
     <div class="onboarding-box">
       <div class="ob-logo">knot</div>
-      <div class="ob-sub">はじめまして！あなたの居場所をゆるく準備しよう</div>
+      <div class="ob-sub">はじめまして。あなたの居場所を準備しましょう</div>
 
       <div class="ob-step-title">
-        <span>アイコン＆お名前</span>
+        <span>アイコンとお名前</span>
         <span class="ob-badge">STEP 1</span>
       </div>
 
       <div class="ob-avatar-preview-row">
-        <div class="profile-avatar-lg" id="obAvatarPreview">🍊</div>
+        <div class="profile-avatar-lg" id="obAvatarPreview">K</div>
         <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
           <label class="file-upload-btn" style="padding:6px 10px;">
-            📷 画像を選ぶ
+            画像ファイルを選択
             <input type="file" accept="image/*" style="display:none;" onchange="handleOnboardingImage(event)">
           </label>
-          <select id="obEmojiSelect" onchange="handleOnboardingEmoji()" style="padding:7px 10px; border:1px solid var(--border-color); border-radius:10px; font-size:12px; background:var(--bg-base);">
-            <option value="🍊">🍊 みかん</option>
-            <option value="☕">☕ コーヒー</option>
-            <option value="🎧">🎧 ヘッドホン</option>
-            <option value="☁️">☁️ くも</option>
-            <option value="🌷">🌷 チューリップ</option>
-            <option value="🐱">🐱 ねこ</option>
+          <select id="obPresetSelect" onchange="handleOnboardingPreset()" style="padding:7px 10px; border:1px solid var(--border-color); border-radius:10px; font-size:12px; background:var(--bg-base);">
+            <option value="K">イニシャル：K</option>
+            <option value="N">イニシャル：N</option>
+            <option value="A">イニシャル：A</option>
+            <option value="S">イニシャル：S</option>
+            <option value="M">イニシャル：M</option>
           </select>
         </div>
       </div>
 
       <div class="form-group">
-        <label>ニックネーム（後から変更OK）</label>
-        <input type="text" id="obNameInput" placeholder="例：みかん、はる、ななし">
+        <label>ニックネーム（後から変更可能）</label>
+        <input type="text" id="obNameInput" placeholder="例：はる、みなと、ななし">
       </div>
 
       <div class="form-group">
@@ -1070,27 +1148,27 @@
       </div>
 
       <div class="ob-step-title">
-        <span>気になるサークルを1つ以上選ぶ</span>
+        <span>気になるサークルを1つ以上選択</span>
         <span class="ob-badge">STEP 2</span>
       </div>
-      <div class="ob-circle-chip-area ob-circle-pick-grid" id="obCircleGrid"></div>
+      <div class="ob-circle-pick-grid" id="obCircleGrid"></div>
 
       <button class="btn-primary" style="width:100%; padding:12px; font-size:14px; border-radius:16px;" onclick="completeOnboarding()">
-        knot をはじめる！
+        knot をはじめる
       </button>
     </div>
   </div>
 
-  <!-- トースト通知 -->
   <div class="toast" id="toastMsg"></div>
 
-  <!-- ヘッダー -->
   <header>
-    <div class="logo">knot</div>
-    <div class="tagline">ゆるいつながりの居場所</div>
+    <div class="header-brand">
+      <div class="logo">knot</div>
+      <div class="tagline">ゆるいつながりの居場所</div>
+    </div>
+    <button class="header-auth-btn" id="headerAuthBtn" onclick="handleGoogleAuth()">Googleログイン</button>
   </header>
 
-  <!-- メインコンテンツ -->
   <div class="container">
     
     <!-- 1. ホームタイムライン -->
@@ -1101,10 +1179,10 @@
       </div>
 
       <div class="post-form">
-        <textarea id="postInput" rows="2" placeholder="いまどうしてる？（#タグ も使えるよ）"></textarea>
+        <textarea id="postInput" rows="2" placeholder="いまどうしてる？（140文字以内・#タグ対応・絵文字OK）" oninput="updateCharCounter()"></textarea>
         <div class="form-footer">
-          <span class="hint-text">#カフェ #夜更かし など</span>
-          <button class="btn-primary" onclick="addPost()">つぶやく</button>
+          <span class="char-counter" id="charCounter">0 / 140</span>
+          <button class="btn-primary" id="postSubmitBtn" onclick="addPost()">つぶやく</button>
         </div>
       </div>
 
@@ -1133,7 +1211,7 @@
       <div id="circleListView">
         <div class="circle-header-bar">
           <h2 style="margin:0;">サークル</h2>
-          <button class="btn-primary" onclick="toggleCreateCircle()">＋ 作る</button>
+          <button class="btn-primary" onclick="toggleCreateCircle()">+ 作成</button>
         </div>
 
         <div class="circle-create-form" id="createCircleForm">
@@ -1142,7 +1220,7 @@
             <input type="text" id="newCircleName" placeholder="例：雨の日の音楽会">
           </div>
           <div class="form-group">
-            <label>どんな場所？</label>
+            <label>概要</label>
             <input type="text" id="newCircleDesc" placeholder="例：のんびり好きな曲を語る部屋">
           </div>
           <button class="btn-primary" style="width:100%;" onclick="createCircle()">サークルを作成</button>
@@ -1153,7 +1231,7 @@
 
       <div id="circleChatView" style="display:none;">
         <div class="chat-room-header">
-          <button class="btn-back" onclick="closeCircleChat()">← 一覧へ</button>
+          <button class="btn-back" onclick="closeCircleChat()">一覧へ</button>
           <div style="display:flex; align-items:center; gap:6px;">
             <span id="chatRoomBadge"></span>
             <strong id="chatRoomTitle" style="font-size:14px;"></strong>
@@ -1163,7 +1241,7 @@
         <div class="chat-box" id="circleChatBox"></div>
 
         <div class="chat-input-area">
-          <input type="text" id="circleChatInput" placeholder="サークル内にメッセージを送る..." onkeypress="if(event.key==='Enter') sendCircleMessage()">
+          <input type="text" id="circleChatInput" placeholder="サークル内にメッセージを送る（絵文字OK）" onkeypress="if(event.key==='Enter') sendCircleMessage()">
           <button class="btn-primary" onclick="sendCircleMessage()">送信</button>
         </div>
       </div>
@@ -1179,56 +1257,60 @@
     <section id="profile" class="tab-content">
       <div class="profile-card">
         <div class="profile-top">
-          <div class="profile-avatar-lg" id="dispAvatar">🍊</div>
+          <div class="profile-avatar-lg" id="dispAvatar">K</div>
           <button class="btn-outline" onclick="toggleEditProfile()">プロフィール編集</button>
         </div>
-        <div class="profile-name" id="dispName">あなた</div>
-        <div class="profile-bio" id="dispBio">のんびりマイペースにつぶやきます。カフェ巡りが好きです。</div>
+        <div class="profile-name" id="dispName">ゲスト</div>
+        <div class="profile-bio" id="dispBio">のんびりマイペースにつぶやきます。</div>
         <div class="profile-stats">
           <span id="followingCount">1</span>フォロー中
         </div>
 
+        <div class="account-box">
+          <div class="account-status-text" id="accountStatusText">保存モード：ブラウザ内保存（Supabase未接続）</div>
+          <button class="btn-google" id="profileGoogleBtn" onclick="handleGoogleAuth()">Googleアカウントでログイン / 連携</button>
+        </div>
+
         <div class="edit-form" id="editForm">
           <div class="form-group">
-            <label>自分の画像をアイコンにする</label>
+            <label>自分の画像をアイコンに設定</label>
             <label class="file-upload-btn">
-              📷 写真フォルダから画像を選ぶ
+              画像ファイルを選択
               <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
             </label>
           </div>
           <div class="form-group">
-            <label>または絵文字から選ぶ</label>
-            <select id="editAvatarEmoji" onchange="selectEmojiAvatar()">
-              <option value="🍊">🍊 みかん</option>
-              <option value="☕">☕ コーヒー</option>
-              <option value="🎧">🎧 ヘッドホン</option>
-              <option value="☁️">☁️ くも</option>
-              <option value="🌷">🌷 チューリップ</option>
-              <option value="🐱">🐱 ねこ</option>
+            <label>またはイニシャルアイコンを選択</label>
+            <select id="editAvatarPreset" onchange="selectPresetAvatar()">
+              <option value="K">イニシャル：K</option>
+              <option value="N">イニシャル：N</option>
+              <option value="A">イニシャル：A</option>
+              <option value="S">イニシャル：S</option>
+              <option value="M">イニシャル：M</option>
             </select>
           </div>
           <div class="form-group">
             <label>ニックネーム</label>
-            <input type="text" id="editName" value="あなた">
+            <input type="text" id="editName" value="ゲスト">
           </div>
           <div class="form-group">
             <label>自己紹介</label>
-            <input type="text" id="editBio" value="のんびりマイペースにつぶやきます。カフェ巡りが好きです。">
+            <input type="text" id="editBio" value="のんびりマイペースにつぶやきます。">
           </div>
           <button class="btn-primary" style="width: 100%;" onclick="saveProfile()">保存する</button>
         </div>
       </div>
 
       <div class="sub-tabs">
-        <button class="sub-tab-btn active" onclick="setProfileTab('saved', this)">📌 まとめた投稿</button>
-        <button class="sub-tab-btn" onclick="setProfileTab('myposts', this)">自分のつぶやき</button>
+        <button class="sub-tab-btn active" onclick="setProfileTab('saved', this)">まとめた投稿</button>
+        <button class="sub-tab-btn" onclick="setProfileTab('myposts', this)">自分の投稿</button>
         <button class="sub-tab-btn" onclick="setProfileTab('blocked', this)">ブロック管理</button>
       </div>
 
       <div id="profilePostList"></div>
 
       <div class="reset-area">
-        <button class="btn-reset" onclick="resetAllData()">🔄 初回チュートリアルからやり直す</button>
+        <button class="btn-reset" onclick="resetAllData()">初回チュートリアルからやり直す</button>
       </div>
     </section>
 
@@ -1267,55 +1349,66 @@
 
     <button class="nav-btn nav-profile" onclick="switchTab('profile', this)">
       <div class="nav-icon-wrap">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <span>マイページ</span>
     </button>
   </nav>
 
+  <!-- Supabase JS（本格化時に下の SUPABASE_CONFIG を設定して有効化可能） -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const STORAGE_KEY = 'knot_app_state_v1';
+    const MAX_POST_LENGTH = 140;
+    const STORAGE_KEY = 'knot_app_state_v2';
 
-    // デフォルト状態
+    // 本格化用：Supabaseプロジェクト作成後にURLとAnon Keyを設定するとOAuth/DB連携の土台に使えます
+    const SUPABASE_CONFIG = {
+      url: '',
+      anonKey: ''
+    };
+    const supabaseClient = (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey)
+      ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+      : null;
+
     const defaultState = {
       hasOnboarded: false,
+      googleAccount: null, // 例: { email: 'user@gmail.com', name: 'Googleユーザー' }
       myProfile: {
-        name: 'あなた',
-        avatarType: 'emoji',
-        avatarValue: '🍊',
-        bio: 'のんびりマイペースにつぶやきます。カフェ巡りが好きです。'
+        name: 'ゲスト',
+        avatarType: 'preset',
+        avatarValue: 'K',
+        bio: 'のんびりマイペースにつぶやきます。'
       },
       users: [
-        { name: 'お茶好き', avatar: '🍵', bio: 'ほうじ茶ラテと読書が生きがい。', reportCount: 0, suspended: false },
-        { name: '夜ふかし音楽', avatar: '🎧', bio: '深夜にアコースティックやLo-fiを聴いています。', reportCount: 0, suspended: false },
-        { name: '布団の住人', avatar: '🛌', bio: '休日は一歩も布団から出ないプロ。', reportCount: 0, suspended: false },
-        { name: '管理人', avatar: '🎀', bio: 'knotを作りました。ゆっくりしていってね。', reportCount: 0, suspended: false },
-        { name: 'スパムテスト太郎', avatar: '👾', bio: '※通報テスト用（現在4回通報済み：あと1回で利用停止になります）', reportCount: 4, suspended: false }
+        { name: 'ほうじ茶メモ', avatar: 'H', bio: '温かい飲み物と本が好きです。', reportCount: 0, suspended: false },
+        { name: '深夜レコード', avatar: 'R', bio: '夜にアコースティックやアンビエントを聴きます。', reportCount: 0, suspended: false },
+        { name: 'お布団ログ', avatar: 'F', bio: '休日は部屋でゆっくり過ごすことが多いです。', reportCount: 0, suspended: false },
+        { name: 'knot運営', avatar: 'K', bio: 'knotの案内アカウントです。', reportCount: 0, suspended: false }
       ],
-      followingUsers: ['お茶好き'],
+      followingUsers: ['ほうじ茶メモ'],
       blockedUsers: [],
       posts: [
         {
           id: 1,
-          author: 'お茶好き',
-          avatar: '🍵',
+          author: 'ほうじ茶メモ',
+          avatar: 'H',
           isMe: false,
           time: '3分前',
-          content: '今日入れたほうじ茶ラテが香ばしくて最高でした。みんなは何飲んでる？ #カフェ #おうち時間',
+          content: '今日淹れたほうじ茶ラテが香ばしくてよかった。みんなは何飲んでる？ #カフェ #おうち時間',
           yokiCount: 4,
           isYoki: false,
           isSaved: true,
           comments: [
-            { author: '夜ふかし音楽', text: 'ほうじ茶ラテいいなぁ！今から淹れようかな' }
+            { author: '深夜レコード', text: 'ほうじ茶ラテいいなぁ、今から淹れようかな' }
           ]
         },
         {
           id: 2,
-          author: '夜ふかし音楽',
-          avatar: '🎧',
+          author: '深夜レコード',
+          avatar: 'R',
           isMe: false,
           time: '12分前',
-          content: '雨の日の夜に聴くアコースティックギターの音が心地よい〜 #夜更かし #音楽',
+          content: '雨の日の夜に聴くアコースティックギターの音が心地よい #夜更かし #音楽',
           yokiCount: 7,
           isYoki: false,
           isSaved: false,
@@ -1323,11 +1416,11 @@
         },
         {
           id: 3,
-          author: '布団の住人',
-          avatar: '🛌',
+          author: 'お布団ログ',
+          avatar: 'F',
           isMe: false,
           time: '25分前',
-          content: 'お布団の中から一歩も出ずに週末を過ごす幸せ… #布団の民 #まったり',
+          content: '布団の中でゆっくり過ごす休日が一番落ち着く #布団の民 #まったり',
           yokiCount: 9,
           isYoki: true,
           isSaved: false,
@@ -1335,23 +1428,11 @@
         },
         {
           id: 4,
-          author: 'スパムテスト太郎',
-          avatar: '👾',
-          isMe: false,
-          time: '40分前',
-          content: '【テスト用投稿】右上の「・・・」から通報すると5回目でこのユーザーは利用停止になります！',
-          yokiCount: 0,
-          isYoki: false,
-          isSaved: false,
-          comments: []
-        },
-        {
-          id: 5,
-          author: '管理人',
-          avatar: '🎀',
+          author: 'knot運営',
+          avatar: 'K',
           isMe: false,
           time: '1時間前',
-          content: 'knotへようこそ！気になるサークルに入ってのんびりおしゃべりしよう #初心者案内',
+          content: 'knotへようこそ。気になるサークルに入ってのんびり話してみよう #初心者案内',
           yokiCount: 15,
           isYoki: false,
           isSaved: false,
@@ -1362,11 +1443,11 @@
         {
           id: 'c1',
           name: '初心者案内板',
-          desc: 'まずはここ！knotの使い方やはじめましての挨拶に',
+          desc: 'まずはここ。knotの使い方や挨拶のための場所',
           isOfficial: true,
           joined: true,
           messages: [
-            { sender: '管理人', text: 'ようこそknotへ！まずはここで気軽に挨拶してみてね🎀', isMe: false }
+            { sender: 'knot運営', text: 'knotへようこそ。まずはここで気軽に挨拶してみてください', isMe: false }
           ]
         },
         {
@@ -1376,7 +1457,7 @@
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: '夜ふかし音楽', text: '深夜2時の謎のテンション好き', isMe: false }
+            { sender: '深夜レコード', text: '深夜の静かな時間って落ち着くよね', isMe: false }
           ]
         },
         {
@@ -1386,37 +1467,37 @@
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: 'お茶好き', text: 'ひまだ〜！誰かいる？', isMe: false }
+            { sender: 'ほうじ茶メモ', text: '少し手が空いたので雑談しましょう', isMe: false }
           ]
         },
         {
           id: 'c4',
           name: '寂しい人間の会',
-          desc: 'ちょっと誰かの気配を感じたいときの温かい居場所',
+          desc: 'ちょっと誰かの気配を感じたいときの居場所',
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: '管理人', text: '無言でいるだけでも大丈夫な場所です☕', isMe: false }
+            { sender: 'knot運営', text: '一言だけでも、眺めているだけでも大丈夫な場所です', isMe: false }
           ]
         },
         {
           id: 'c5',
           name: '作業部屋',
-          desc: '勉強・課題・創作などをモクモク進める部屋',
+          desc: '勉強・課題・創作などを進める部屋',
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: '夜ふかし音楽', text: '今から30分だけ課題やります！', isMe: false }
+            { sender: '深夜レコード', text: '今から30分だけ作業を進めます', isMe: false }
           ]
         },
         {
           id: 'c6',
           name: 'おなかすいた部',
-          desc: '美味しいもの・カフェ・飯テロの共有',
+          desc: '美味しいもの・カフェ・食事の共有',
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: 'お茶好き', text: '夜中に食べるプリンってなんであんなに美味しいんだろう', isMe: false }
+            { sender: 'ほうじ茶メモ', text: '最近行ったカフェのプリンが忘れられない', isMe: false }
           ]
         },
         {
@@ -1426,7 +1507,7 @@
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: '夜ふかし音楽', text: '好きな作品語りたい人集合〜！', isMe: false }
+            { sender: '深夜レコード', text: '好きな作品やテーマについて語り合いましょう', isMe: false }
           ]
         },
         {
@@ -1436,14 +1517,14 @@
           isOfficial: true,
           joined: false,
           messages: [
-            { sender: '布団の住人', text: '本日も布団から出られませんでした（報告）', isMe: false }
+            { sender: 'お布団ログ', text: '今日も布団から出られずまったり中です', isMe: false }
           ]
         }
       ],
       notifications: [
-        { icon: '✨', text: 'お茶好きさんがあなたの投稿に「良き」しました', time: '2分前' },
-        { icon: '💬', text: '夜ふかし音楽さんがコメントしました：「それめっちゃわかる！」', time: '10分前' },
-        { icon: '🤝', text: '布団の住人さんがあなたをフォローしました', time: '30分前' }
+        { tag: '良き', text: 'ほうじ茶メモさんがあなたの投稿に「良き」しました', time: '2分前' },
+        { tag: 'コメント', text: '深夜レコードさんがコメントしました：「それわかります」', time: '10分前' },
+        { tag: 'フォロー', text: 'お布団ログさんがあなたをフォローしました', time: '30分前' }
       ]
     };
 
@@ -1454,7 +1535,7 @@
     let activeCircleId = null;
     let isTypingRunning = false;
 
-    // Web Audio API タイピング音ジェネレーター
+    // Web Audio API タイピング音
     let audioCtx = null;
     function playKeySound(isEnter = false) {
       try {
@@ -1465,31 +1546,22 @@
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
-
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
-        // 軽快な打鍵音（Enterは少し低めの響き）
         osc.type = isEnter ? 'triangle' : 'sine';
         const baseFreq = isEnter ? 260 : 520 + Math.random() * 140;
         osc.frequency.setValueAtTime(baseFreq, now);
         osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
-
         gain.gain.setValueAtTime(isEnter ? 0.18 : 0.12, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start(now);
         osc.stop(now + 0.055);
-      } catch (e) {
-        // 音声非対応環境でもエラーにしない
-      }
+      } catch (e) {}
     }
 
-    // オープニング・タイピング演出開始
     function startTypingSequence() {
       if (isTypingRunning) return;
       isTypingRunning = true;
@@ -1528,7 +1600,6 @@
       setTimeout(typeNextChar, 220);
     }
 
-    // 初回オンボーディング表示
     function openOnboarding() {
       document.getElementById('obAvatarPreview').innerHTML = getMyAvatarHTML();
       document.getElementById('obNameInput').value = '';
@@ -1537,7 +1608,7 @@
       const grid = document.getElementById('obCircleGrid');
       grid.innerHTML = state.circles.map(c => `
         <button type="button" class="ob-circle-chip ${c.joined ? 'selected' : ''}" data-cid="${c.id}" onclick="toggleObCircle(this)">
-          ${c.joined ? '✓ ' : '＋ '}${escapeHTML(c.name)}
+          ${c.joined ? '参加中: ' : '+ '}${escapeHTML(c.name)}
         </button>
       `).join('');
 
@@ -1556,9 +1627,9 @@
       reader.readAsDataURL(file);
     }
 
-    function handleOnboardingEmoji() {
-      const val = document.getElementById('obEmojiSelect').value;
-      state.myProfile.avatarType = 'emoji';
+    function handleOnboardingPreset() {
+      const val = document.getElementById('obPresetSelect').value;
+      state.myProfile.avatarType = 'preset';
       state.myProfile.avatarValue = val;
       document.getElementById('obAvatarPreview').innerHTML = getMyAvatarHTML();
     }
@@ -1569,15 +1640,15 @@
       const circle = state.circles.find(c => c.id === cid);
       const isSel = btn.classList.contains('selected');
       if (circle) circle.joined = isSel;
-      btn.textContent = `${isSel ? '✓ ' : '＋ '}${circle ? circle.name : ''}`;
+      btn.textContent = `${isSel ? '参加中: ' : '+ '}${circle ? circle.name : ''}`;
     }
 
     function completeOnboarding() {
       const nameVal = document.getElementById('obNameInput').value.trim();
       const bioVal = document.getElementById('obBioInput').value.trim();
 
-      state.myProfile.name = nameVal || 'ゆるりさん';
-      state.myProfile.bio = bioVal || 'knotはじめました。ゆるくお話ししましょう！';
+      state.myProfile.name = nameVal || 'メンバー';
+      state.myProfile.bio = bioVal || 'knotはじめました。ゆるくお話ししましょう。';
       state.hasOnboarded = true;
 
       saveState();
@@ -1586,16 +1657,68 @@
       renderCircles();
 
       document.getElementById('onboardingScreen').classList.remove('active');
-      showToast(`${state.myProfile.name}さん、knotへようこそ！`);
+      showToast(`${state.myProfile.name}さん、knotへようこそ`);
     }
 
-    // ストレージ保存・読込
+    // Googleログイン処理（Supabase設定時はOAuth、未設定時はローカル連携シミュレーション）
+    async function handleGoogleAuth() {
+      if (supabaseClient) {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: window.location.href }
+        });
+        if (error) {
+          showToast('Googleログインの起動に失敗しました');
+        }
+        return;
+      }
+
+      if (state.googleAccount) {
+        state.googleAccount = null;
+        saveState();
+        syncAuthUI();
+        showToast('Googleアカウント連携を解除しました');
+        return;
+      }
+
+      const inputEmail = prompt('連携するGoogleアカウントのメールアドレスを入力してください（デモ連携）', 'member@gmail.com');
+      if (!inputEmail || !inputEmail.trim()) return;
+
+      state.googleAccount = {
+        email: inputEmail.trim(),
+        name: state.myProfile.name
+      };
+      saveState();
+      syncAuthUI();
+      showToast('Googleアカウントと連携しました');
+    }
+
+    function syncAuthUI() {
+      const headerBtn = document.getElementById('headerAuthBtn');
+      const profileBtn = document.getElementById('profileGoogleBtn');
+      const statusText = document.getElementById('accountStatusText');
+
+      if (state.googleAccount) {
+        headerBtn.textContent = '連携中';
+        headerBtn.classList.add('signed-in');
+        profileBtn.textContent = `Google連携中（${state.googleAccount.email}） / 解除`;
+        statusText.textContent = supabaseClient
+          ? '接続モード：Supabase連携有効'
+          : '保存モード：ローカル保存＋Googleデモ連携中（Supabase未接続）';
+      } else {
+        headerBtn.textContent = 'Googleログイン';
+        headerBtn.classList.remove('signed-in');
+        profileBtn.textContent = 'Googleアカウントでログイン / 連携';
+        statusText.textContent = supabaseClient
+          ? '接続モード：Supabase連携有効'
+          : '保存モード：ブラウザ内保存（Supabase未接続）';
+      }
+    }
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // 容量超過時などは無視
-      }
+      } catch (e) {}
     }
 
     function loadState() {
@@ -1614,8 +1737,10 @@
       location.reload();
     }
 
-    // UI初期化
+    // 初期化
     syncProfileUI();
+    syncAuthUI();
+    updateCharCounter();
     renderPosts();
     renderCircles();
     renderNotifications();
@@ -1628,8 +1753,8 @@
       document.getElementById('dispBio').textContent = state.myProfile.bio;
       document.getElementById('editName').value = state.myProfile.name;
       document.getElementById('editBio').value = state.myProfile.bio;
-      if (state.myProfile.avatarType === 'emoji') {
-        document.getElementById('editAvatarEmoji').value = state.myProfile.avatarValue;
+      if (state.myProfile.avatarType === 'preset') {
+        document.getElementById('editAvatarPreset').value = state.myProfile.avatarValue;
       }
     }
 
@@ -1651,7 +1776,7 @@
       if (state.myProfile.avatarType === 'image') {
         return `<img src="${state.myProfile.avatarValue}" alt="avatar">`;
       }
-      return state.myProfile.avatarValue;
+      return escapeHTML(state.myProfile.avatarValue || 'K');
     }
 
     function handleAvatarUpload(event) {
@@ -1664,14 +1789,14 @@
         saveState();
         document.getElementById('dispAvatar').innerHTML = getMyAvatarHTML();
         refreshAllViews();
-        showToast('アイコン画像を更新しました！');
+        showToast('アイコン画像を更新しました');
       };
       reader.readAsDataURL(file);
     }
 
-    function selectEmojiAvatar() {
-      const val = document.getElementById('editAvatarEmoji').value;
-      state.myProfile.avatarType = 'emoji';
+    function selectPresetAvatar() {
+      const val = document.getElementById('editAvatarPreset').value;
+      state.myProfile.avatarType = 'preset';
       state.myProfile.avatarValue = val;
       saveState();
       document.getElementById('dispAvatar').innerHTML = getMyAvatarHTML();
@@ -1718,6 +1843,13 @@
       document.querySelectorAll('.more-dropdown').forEach(d => d.classList.remove('open'));
     }
 
+    function deletePost(postId) {
+      state.posts = state.posts.filter(p => p.id !== postId);
+      saveState();
+      refreshAllViews();
+      showToast('投稿を削除しました');
+    }
+
     function blockUser(author) {
       if (!state.blockedUsers.includes(author)) {
         state.blockedUsers.push(author);
@@ -1747,7 +1879,7 @@
         updateFollowingCount();
         showToast(`通報が5回に達したため、${author}さんは利用停止となりました`);
       } else {
-        showToast(`${author}さんを通報しました（現在 ${userObj.reportCount}/5 回）`);
+        showToast(`${author}さんを通報しました（${userObj.reportCount}/5）`);
       }
       saveState();
       refreshAllViews();
@@ -1755,19 +1887,26 @@
 
     function createPostCardHTML(post, prefix = 'tl') {
       const authorName = post.isMe ? state.myProfile.name : post.author;
-      const authorAvatarHTML = post.isMe ? getMyAvatarHTML() : post.avatar;
+      const authorAvatarHTML = post.isMe ? getMyAvatarHTML() : escapeHTML(post.avatar);
       const isFollowing = state.followingUsers.includes(post.author);
       const menuId = `menu-${prefix}-${post.id}`;
 
-      const rightControlsHTML = post.isMe ? '' : `
+      const rightControlsHTML = post.isMe ? `
+        <div class="header-right-actions">
+          <button class="btn-more" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
+          <div class="more-dropdown" id="${menuId}">
+            <button class="more-item danger" onclick="deletePost(${post.id})">投稿を削除</button>
+          </div>
+        </div>
+      ` : `
         <div class="header-right-actions">
           <button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${escapeHTML(post.author)}')">
-            ${isFollowing ? 'フォロー中' : '＋フォロー'}
+            ${isFollowing ? 'フォロー中' : '+ フォロー'}
           </button>
-          <button class="btn-more" onclick="toggleMoreMenu(event, '${menuId}')">・・・</button>
+          <button class="btn-more" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
           <div class="more-dropdown" id="${menuId}">
-            <button class="more-item" onclick="blockUser('${escapeHTML(post.author)}')">🚫 ブロックする</button>
-            <button class="more-item danger" onclick="reportUser('${escapeHTML(post.author)}')">⚠️ 通報する</button>
+            <button class="more-item" onclick="blockUser('${escapeHTML(post.author)}')">ブロックする</button>
+            <button class="more-item danger" onclick="reportUser('${escapeHTML(post.author)}')">通報する</button>
           </div>
         </div>
       `;
@@ -1796,15 +1935,15 @@
           <div class="post-content">${formatContentWithTags(post.content)}</div>
           <div class="post-actions">
             <button class="action-btn ${post.isYoki ? 'yoki-active' : ''}" onclick="toggleYoki(${post.id})">
-              <span>✨ 良き</span>
+              <span>良き</span>
               <span>${post.yokiCount}</span>
             </button>
             <button class="action-btn" onclick="toggleCommentBox('${prefix}-${post.id}')">
-              <span>💬 コメント</span>
+              <span>コメント</span>
               <span>${post.comments.length}</span>
             </button>
             <button class="action-btn ${post.isSaved ? 'save-active' : ''}" onclick="toggleSave(${post.id})">
-              <span>📌 ${post.isSaved ? 'まとめ済み' : 'まとめる'}</span>
+              <span>${post.isSaved ? 'まとめ済み' : 'まとめる'}</span>
             </button>
           </div>
 
@@ -1817,6 +1956,22 @@
           </div>
         </div>
       `;
+    }
+
+    function updateCharCounter() {
+      const input = document.getElementById('postInput');
+      const counter = document.getElementById('charCounter');
+      const submitBtn = document.getElementById('postSubmitBtn');
+      const len = input.value.length;
+
+      counter.textContent = `${len} / ${MAX_POST_LENGTH}`;
+      if (len > MAX_POST_LENGTH) {
+        counter.classList.add('over');
+        submitBtn.disabled = true;
+      } else {
+        counter.classList.remove('over');
+        submitBtn.disabled = false;
+      }
     }
 
     function setTimelineFilter(filter, btn) {
@@ -1843,6 +1998,10 @@
       const input = document.getElementById('postInput');
       const text = input.value.trim();
       if (!text) return;
+      if (text.length > MAX_POST_LENGTH) {
+        showToast('投稿は140文字以内にしてください');
+        return;
+      }
 
       state.posts.unshift({
         id: Date.now(),
@@ -1859,6 +2018,7 @@
 
       saveState();
       input.value = '';
+      updateCharCounter();
       renderPosts();
     }
 
@@ -1959,14 +2119,14 @@
           return `
             <div class="user-card">
               <div class="user-info">
-                <div class="avatar">${u.avatar}</div>
+                <div class="avatar">${escapeHTML(u.avatar)}</div>
                 <div>
                   <div class="post-user">${escapeHTML(u.name)}</div>
                   <div style="font-size:12px; color:var(--text-sub);">${escapeHTML(u.bio)}</div>
                 </div>
               </div>
               <button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${escapeHTML(u.name)}')">
-                ${isFollowing ? 'フォロー中' : '＋フォロー'}
+                ${isFollowing ? 'フォロー中' : '+ フォロー'}
               </button>
             </div>
           `;
@@ -1976,7 +2136,7 @@
 
     function getBadgeHTML(isOfficial) {
       if (!isOfficial) return '';
-      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span>🎀</span>'">`;
+      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span class=\\'official-text-badge\\'>公式</span>'">`;
     }
 
     function renderCircles() {
@@ -1994,7 +2154,7 @@
             <button class="btn-outline ${c.joined ? 'joined' : ''}" onclick="toggleCircleJoin('${c.id}')">
               ${c.joined ? '参加中' : '参加する'}
             </button>
-            ${c.joined ? `<button class="btn-blue" onclick="openCircleChat('${c.id}')">💬 チャット</button>` : ''}
+            ${c.joined ? `<button class="btn-blue" onclick="openCircleChat('${c.id}')">チャット</button>` : ''}
           </div>
         </div>
       `).join('');
@@ -2024,7 +2184,7 @@
         isOfficial: false,
         joined: true,
         messages: [
-          { sender: state.myProfile.name, text: 'サークルを作りました！気軽にお話ししましょ〜', isMe: true }
+          { sender: state.myProfile.name, text: 'サークルを作成しました。気軽にお話ししましょう。', isMe: true }
         ]
       });
 
@@ -2088,7 +2248,7 @@
       const list = document.getElementById('notifList');
       list.innerHTML = state.notifications.map(n => `
         <div class="notif-card">
-          <div class="notif-icon">${n.icon}</div>
+          <div class="notif-tag">${escapeHTML(n.tag)}</div>
           <div style="flex:1;">
             <div>${escapeHTML(n.text)}</div>
             <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">${n.time}</div>
@@ -2125,7 +2285,7 @@
         : state.posts.filter(p => p.isMe);
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state">${profileTab === 'saved' ? '「📌 まとめる」を押した投稿がここに集まります。' : 'まだ自分のつぶやきがありません。'}</div>`;
+        list.innerHTML = `<div class="empty-state">${profileTab === 'saved' ? 'まとめた投稿はまだありません。' : '自分の投稿はまだありません。'}</div>`;
         return;
       }
       list.innerHTML = filtered.map(p => createPostCardHTML(p, 'pr')).join('');
@@ -2136,14 +2296,18 @@
     }
 
     function saveProfile() {
-      state.myProfile.name = document.getElementById('editName').value.trim() || 'あなた';
+      state.myProfile.name = document.getElementById('editName').value.trim() || 'ゲスト';
       state.myProfile.bio = document.getElementById('editBio').value.trim();
+      if (state.googleAccount) {
+        state.googleAccount.name = state.myProfile.name;
+      }
       saveState();
 
       syncProfileUI();
+      syncAuthUI();
       document.getElementById('editForm').classList.remove('open');
       refreshAllViews();
-      showToast('プロフィールを保存しました！');
+      showToast('プロフィールを保存しました');
     }
 
     function refreshAllViews() {
@@ -2158,7 +2322,7 @@
     }
 
     function escapeHTML(str) {
-      return str.replace(/[&<>'"]/g, tag => ({
+      return String(str).replace(/[&<>'"]/g, tag => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
       }[tag]));
     }
