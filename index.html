@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>knot - ゆるいつながりの居場所</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎀</text></svg>">
+  <!-- ファビコン（糸の画像） -->
+  <link rel="icon" type="image/png" href="favicon.png">
 
   <style>
+    /* カジュアルポップ・カラーパレット */
     :root {
       --bg-base: #F8FAFC;
       --bg-card: #FFFFFF;
@@ -70,7 +72,7 @@
       margin: 0 auto;
       flex: 1;
       padding: 16px;
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
 
     .tab-content {
@@ -87,10 +89,10 @@
       color: var(--text-main);
     }
 
-    /* サブタブ（すべて / フォロー中など） */
+    /* サブタブ */
     .sub-tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
       background: #EEF2F6;
       padding: 4px;
@@ -142,10 +144,16 @@
 
     .form-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       border-top: 1px solid var(--border-color);
       padding-top: 8px;
       margin-top: 8px;
+    }
+
+    .hint-text {
+      font-size: 11px;
+      color: var(--text-sub);
     }
 
     .btn-primary {
@@ -161,6 +169,17 @@
 
     .btn-primary:active {
       background-color: var(--accent-orange-hover);
+    }
+
+    .btn-blue {
+      background-color: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* 投稿カード */
@@ -186,14 +205,15 @@
     }
 
     .avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background-color: var(--accent-blue-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 16px;
+      flex-shrink: 0;
     }
 
     .post-user {
@@ -207,7 +227,6 @@
       margin-left: 4px;
     }
 
-    /* フォローボタン */
     .btn-follow {
       background: transparent;
       border: 1px solid var(--accent-blue);
@@ -228,21 +247,30 @@
       font-size: 14px;
       white-space: pre-wrap;
       margin-bottom: 10px;
+      word-break: break-word;
     }
 
-    /* リアクション（良き・まとめる） */
+    /* ハッシュタグリンク */
+    .hashtag {
+      color: var(--accent-blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* リアクション（良き・コメント・まとめる） */
     .post-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       border-top: 1px solid #F1F5F9;
       padding-top: 8px;
+      flex-wrap: wrap;
     }
 
     .action-btn {
       background: #F8FAFC;
       border: 1px solid var(--border-color);
       color: var(--text-sub);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 14px;
       font-size: 11px;
       font-weight: 700;
@@ -250,7 +278,6 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.15s;
     }
 
     .action-btn.yoki-active {
@@ -265,27 +292,156 @@
       color: #0284C7;
     }
 
-    /* サークル */
-    .circle-card {
+    /* コメント欄 */
+    .comment-section {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .comment-section.open {
+      display: block;
+    }
+
+    .comment-item {
+      background: var(--bg-base);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      margin-right: 6px;
+      color: var(--text-main);
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .comment-input-row input {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    /* 検索画面 */
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 10px 16px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag-chip {
+      background: var(--accent-blue-soft);
+      color: #0284C7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .user-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .circle-info h3 {
+    /* サークル一覧＆チャット */
+    .circle-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .circle-create-form {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .circle-create-form.open {
+      display: block;
+    }
+
+    .circle-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .circle-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .circle-title-row h3 {
       font-size: 14px;
       font-weight: 700;
-      margin-bottom: 2px;
+    }
+
+    /* 公式バッジ画像 */
+    .official-badge {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      vertical-align: middle;
+      flex-shrink: 0;
     }
 
     .circle-info p {
       font-size: 12px;
       color: var(--text-sub);
+    }
+
+    .circle-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-outline {
@@ -297,6 +453,7 @@
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn-outline.joined {
@@ -304,9 +461,31 @@
       color: #fff;
     }
 
-    /* チャット */
+    /* サークル限定チャット画面 */
+    .chat-room-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      background: var(--bg-base);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
     .chat-box {
-      height: 340px;
+      height: 350px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
@@ -319,7 +498,7 @@
     }
 
     .msg {
-      max-width: 75%;
+      max-width: 78%;
       padding: 10px 14px;
       border-radius: 14px;
       font-size: 13px;
@@ -358,7 +537,32 @@
       outline: none;
     }
 
-    /* プロフィールカード */
+    /* 通知カード */
+    .notif-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .notif-icon {
+      font-size: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-orange-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* プロフィール */
     .profile-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -409,7 +613,6 @@
       margin-right: 4px;
     }
 
-    /* プロフィール編集フォーム */
     .edit-form {
       display: none;
       margin-top: 14px;
@@ -453,13 +656,13 @@
       border: 1px dashed var(--border-color);
     }
 
-    /* ボトムナビゲーション */
+    /* ボトムナビゲーション（5タブ） */
     nav {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-color);
       display: flex;
@@ -471,7 +674,7 @@
     .nav-btn {
       background: none;
       border: none;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-sub);
       display: flex;
       flex-direction: column;
@@ -480,6 +683,7 @@
       cursor: pointer;
       font-weight: 700;
       flex: 1;
+      position: relative;
     }
 
     .nav-btn span.icon {
@@ -488,6 +692,16 @@
 
     .nav-btn.active {
       color: var(--accent-orange);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 0;
+      right: 26%;
+      width: 8px;
+      height: 8px;
+      background: var(--accent-orange);
+      border-radius: 50%;
     }
   </style>
 </head>
@@ -508,8 +722,9 @@
       </div>
 
       <div class="post-form">
-        <textarea id="postInput" rows="2" placeholder="いまどうしてる？（ゆるくつぶやこう）"></textarea>
+        <textarea id="postInput" rows="2" placeholder="いまどうしてる？（#タグ も使えるよ）"></textarea>
         <div class="form-footer">
+          <span class="hint-text">#カフェ #夜更かし など</span>
           <button class="btn-primary" onclick="addPost()">つぶやく</button>
         </div>
       </div>
@@ -517,48 +732,74 @@
       <div id="postList"></div>
     </section>
 
-    <!-- 2. サークル -->
+    <!-- 2. さがす（検索＆ハッシュタグ） -->
+    <section id="search" class="tab-content">
+      <h2>さがす</h2>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="キーワード、#タグ、ユーザー名..." oninput="renderSearch()">
+      </div>
+
+      <div class="tag-chips" id="popularTags"></div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="setSearchTab('posts', this)">投稿・タグ</button>
+        <button class="sub-tab-btn" onclick="setSearchTab('users', this)">ユーザー</button>
+      </div>
+
+      <div id="searchResults"></div>
+    </section>
+
+    <!-- 3. サークル（一覧＆加入者限定チャット） -->
     <section id="circles" class="tab-content">
-      <h2>サークル一覧</h2>
-      <div class="circle-card">
-        <div class="circle-info">
-          <h3>深夜の音楽鑑賞会</h3>
-          <p>作業用BGMやおすすめの曲をシェア</p>
+      <!-- サークル一覧ビュー -->
+      <div id="circleListView">
+        <div class="circle-header-bar">
+          <h2 style="margin:0;">サークル</h2>
+          <button class="btn-primary" onclick="toggleCreateCircle()">＋ 作る</button>
         </div>
-        <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
+
+        <!-- 新規サークル作成フォーム -->
+        <div class="circle-create-form" id="createCircleForm">
+          <div class="form-group">
+            <label>サークル名</label>
+            <input type="text" id="newCircleName" placeholder="例：雨の日の音楽会">
+          </div>
+          <div class="form-group">
+            <label>どんな場所？</label>
+            <input type="text" id="newCircleDesc" placeholder="例：のんびり好きな曲を語る部屋">
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="createCircle()">サークルを作成</button>
+        </div>
+
+        <div id="circleList"></div>
       </div>
-      <div class="circle-card">
-        <div class="circle-info">
-          <h3>まったり読書部</h3>
-          <p>今読んでる本や積読の自慢をしよう</p>
+
+      <!-- サークル専用チャットビュー（加入時のみ開ける） -->
+      <div id="circleChatView" style="display:none;">
+        <div class="chat-room-header">
+          <button class="btn-back" onclick="closeCircleChat()">← 一覧へ</button>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span id="chatRoomBadge"></span>
+            <strong id="chatRoomTitle" style="font-size:14px;"></strong>
+          </div>
         </div>
-        <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
-      </div>
-      <div class="circle-card">
-        <div class="circle-info">
-          <h3>おうちカフェ記録</h3>
-          <p>お気に入りのマグやスイーツの話</p>
+
+        <div class="chat-box" id="circleChatBox"></div>
+
+        <div class="chat-input-area">
+          <input type="text" id="circleChatInput" placeholder="サークル内にメッセージを送る..." onkeypress="if(event.key==='Enter') sendCircleMessage()">
+          <button class="btn-primary" onclick="sendCircleMessage()">送信</button>
         </div>
-        <button class="btn-outline" onclick="toggleJoin(this)">参加する</button>
       </div>
     </section>
 
-    <!-- 3. チャット -->
-    <section id="chat" class="tab-content">
-      <h2>雑談ルーム</h2>
-      <div class="chat-box" id="chatBox">
-        <div class="msg other">
-          <span class="msg-sender">お茶好き</span>
-          こんにちは！気軽にお話ししましょ〜
-        </div>
-      </div>
-      <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="メッセージを入力..." onkeypress="if(event.key==='Enter') sendMessage()">
-        <button class="btn-primary" onclick="sendMessage()">送信</button>
-      </div>
+    <!-- 4. 通知 -->
+    <section id="notifications" class="tab-content">
+      <h2>お知らせ</h2>
+      <div id="notifList"></div>
     </section>
 
-    <!-- 4. マイページ（プロフィール＆まとめ） -->
+    <!-- 5. マイページ（プロフィール＆まとめ） -->
     <section id="profile" class="tab-content">
       <div class="profile-card">
         <div class="profile-top">
@@ -567,12 +808,11 @@
         </div>
         <div class="profile-name" id="dispName">あなた</div>
         <div class="profile-bio" id="dispBio">のんびりマイペースにつぶやきます。カフェ巡りが好きです。</div>
-        <!-- フォロワー数は表示せず、フォロー中のみ表示 -->
+        <!-- フォロワー数は表示せずフォロー中のみ表示 -->
         <div class="profile-stats">
           <span id="followingCount">1</span>フォロー中
         </div>
 
-        <!-- 編集フォーム -->
         <div class="edit-form" id="editForm">
           <div class="form-group">
             <label>アイコン（絵文字）</label>
@@ -613,13 +853,18 @@
       <span class="icon">🏠</span>
       <span>ホーム</span>
     </button>
+    <button class="nav-btn" onclick="switchTab('search', this)">
+      <span class="icon">🔍</span>
+      <span>さがす</span>
+    </button>
     <button class="nav-btn" onclick="switchTab('circles', this)">
       <span class="icon">🍩</span>
       <span>サークル</span>
     </button>
-    <button class="nav-btn" onclick="switchTab('chat', this)">
-      <span class="icon">💬</span>
-      <span>チャット</span>
+    <button class="nav-btn" onclick="switchTab('notifications', this)">
+      <span class="icon">🔔</span>
+      <span class="notif-dot" id="notifDot"></span>
+      <span>通知</span>
     </button>
     <button class="nav-btn" onclick="switchTab('profile', this)">
       <span class="icon">👤</span>
@@ -628,14 +873,21 @@
   </nav>
 
   <script>
-    // ユーザープロフィール情報
+    // ユーザー情報
     let myProfile = {
       name: 'あなた',
       avatar: '🍊',
       bio: 'のんびりマイペースにつぶやきます。カフェ巡りが好きです。'
     };
 
-    // フォロー中のユーザーリスト
+    // 登録ユーザー一覧（検索用）
+    let users = [
+      { name: 'お茶好き', avatar: '🍵', bio: 'ほうじ茶ラテと読書が生きがい。' },
+      { name: '夜ふかし音楽', avatar: '🎧', bio: '深夜にアコースティックやLo-fiを聴いています。' },
+      { name: '布団の住人', avatar: '🛌', bio: '休日は一歩も布団から出ないプロ。' },
+      { name: '管理人', avatar: '🎀', bio: 'knotを作りました。ゆっくりしていってね。' }
+    ];
+
     let followingUsers = ['お茶好き'];
 
     // 投稿データ
@@ -646,40 +898,152 @@
         avatar: '🍵',
         isMe: false,
         time: '3分前',
-        content: '今日入れたほうじ茶ラテが香ばしくて最高でした。みんなは何飲んでる？',
+        content: '今日入れたほうじ茶ラテが香ばしくて最高でした。みんなは何飲んでる？ #カフェ #おうち時間',
         yokiCount: 4,
         isYoki: false,
-        isSaved: true
+        isSaved: true,
+        comments: [
+          { author: '夜ふかし音楽', text: 'ほうじ茶ラテいいなぁ！今から淹れようかな' }
+        ]
       },
       {
         id: 2,
         author: '夜ふかし音楽',
         avatar: '🎧',
         isMe: false,
-        time: '8分前',
-        content: '雨の日の夜に聴くアコースティックギターの音が心地よい〜',
+        time: '12分前',
+        content: '雨の日の夜に聴くアコースティックギターの音が心地よい〜 #夜更かし #音楽',
         yokiCount: 7,
         isYoki: false,
-        isSaved: false
+        isSaved: false,
+        comments: []
       },
       {
         id: 3,
+        author: '布団の住人',
+        avatar: '🛌',
+        isMe: false,
+        time: '25分前',
+        content: 'お布団の中から一歩も出ずに週末を過ごす幸せ… #布団の民 #まったり',
+        yokiCount: 9,
+        isYoki: true,
+        isSaved: false,
+        comments: []
+      },
+      {
+        id: 4,
         author: '管理人',
         avatar: '🎀',
         isMe: false,
-        time: '15分前',
-        content: 'knotへようこそ！数字を気にせず、自分のペースでゆるくつながろう。',
-        yokiCount: 12,
-        isYoki: true,
-        isSaved: false
+        time: '1時間前',
+        content: 'knotへようこそ！気になるサークルに入ってのんびりおしゃべりしよう #初心者案内',
+        yokiCount: 15,
+        isYoki: false,
+        isSaved: false,
+        comments: []
       }
     ];
 
-    let timelineFilter = 'all'; // 'all' or 'following'
-    let profileTab = 'saved';    // 'saved' or 'myposts'
+    // 公式サークル8つ＋初期チャットメッセージ
+    let circles = [
+      {
+        id: 'c1',
+        name: '初心者案内板',
+        desc: 'まずはここ！knotの使い方やはじめましての挨拶に',
+        isOfficial: true,
+        joined: true,
+        messages: [
+          { sender: '管理人', text: 'ようこそknotへ！まずはここで気軽に挨拶してみてね🎀', isMe: false }
+        ]
+      },
+      {
+        id: 'c2',
+        name: '深夜テンション秘密基地',
+        desc: '夜更かしさんたちの自由でゆるい語り場',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: '夜ふかし音楽', text: '深夜2時の謎のテンション好き', isMe: false }
+        ]
+      },
+      {
+        id: 'c3',
+        name: '暇組',
+        desc: '特に用事はないけど誰かと話したい人の集まり',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: 'お茶好き', text: 'ひまだ〜！誰かいる？', isMe: false }
+        ]
+      },
+      {
+        id: 'c4',
+        name: '寂しい人間の会',
+        desc: 'ちょっと誰かの気配を感じたいときの温かい居場所',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: '管理人', text: '無言でいるだけでも大丈夫な場所です☕', isMe: false }
+        ]
+      },
+      {
+        id: 'c5',
+        name: '作業部屋',
+        desc: '勉強・課題・創作などをモクモク進める部屋',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: '夜ふかし音楽', text: '今から30分だけ課題やります！', isMe: false }
+        ]
+      },
+      {
+        id: 'c6',
+        name: 'おなかすいた部',
+        desc: '美味しいもの・カフェ・飯テロの共有',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: 'お茶好き', text: '夜中に食べるプリンってなんであんなに美味しいんだろう', isMe: false }
+        ]
+      },
+      {
+        id: 'c7',
+        name: 'ぬまり組',
+        desc: '推しや趣味に深くハマっている人たちの語らい',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: '夜ふかし音楽', text: '好きな作品語りたい人集合〜！', isMe: false }
+        ]
+      },
+      {
+        id: 'c8',
+        name: '布団の民の村',
+        desc: 'お布団の中でまったり過ごす住民たちの村',
+        isOfficial: true,
+        joined: false,
+        messages: [
+          { sender: '布団の住人', text: '本日も布団から出られませんでした（報告）', isMe: false }
+        ]
+      }
+    ];
+
+    // 通知データ
+    let notifications = [
+      { icon: '✨', text: 'お茶好きさんがあなたの投稿に「良き」しました', time: '2分前' },
+      { icon: '💬', text: '夜ふかし音楽さんがコメントしました：「それめっちゃわかる！」', time: '10分前' },
+      { icon: '🤝', text: '布団の住人さんがあなたをフォローしました', time: '30分前' }
+    ];
+
+    let timelineFilter = 'all';
+    let searchTab = 'posts';
+    let profileTab = 'saved';
+    let activeCircleId = null;
 
     // 初期描画
     renderPosts();
+    renderCircles();
+    renderNotifications();
     renderProfilePosts();
     updateFollowingCount();
 
@@ -688,30 +1052,36 @@
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-      if (tabId === 'profile') renderProfilePosts();
+      if (btn) btn.classList.add('active');
+
       if (tabId === 'timeline') renderPosts();
+      if (tabId === 'search') { renderPopularTags(); renderSearch(); }
+      if (tabId === 'circles') { closeCircleChat(); renderCircles(); }
+      if (tabId === 'notifications') {
+        document.getElementById('notifDot').style.display = 'none';
+        renderNotifications();
+      }
+      if (tabId === 'profile') renderProfilePosts();
       window.scrollTo(0, 0);
     }
 
-    // タイムラインフィルター切り替え
-    function setTimelineFilter(filter, btn) {
-      timelineFilter = filter;
-      btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderPosts();
+    // ハッシュタグをリンク化して表示する関数
+    function formatContentWithTags(text) {
+      const escaped = escapeHTML(text);
+      return escaped.replace(/(#[^\s#]+)/g, '<span class="hashtag" onclick="searchByTag(\'$1\')">$1</span>');
     }
 
-    // プロフィール内タブ切り替え
-    function setProfileTab(tab, btn) {
-      profileTab = tab;
-      btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProfilePosts();
+    // タグタップで検索画面へ移動
+    function searchByTag(tag) {
+      const searchNavBtn = document.querySelectorAll('.nav-btn')[1];
+      switchTab('search', searchNavBtn);
+      document.getElementById('searchInput').value = tag;
+      setSearchTab('posts', document.querySelector('#search .sub-tab-btn'));
+      renderSearch();
     }
 
-    // 投稿カードHTML生成
-    function createPostCardHTML(post) {
+    // 投稿カード生成
+    function createPostCardHTML(post, prefix = 'tl') {
       const authorName = post.isMe ? myProfile.name : post.author;
       const authorAvatar = post.isMe ? myProfile.avatar : post.avatar;
       const isFollowing = followingUsers.includes(post.author);
@@ -721,6 +1091,13 @@
           ${isFollowing ? 'フォロー中' : '＋フォロー'}
         </button>
       `;
+
+      const commentsHTML = post.comments.map(c => `
+        <div class="comment-item">
+          <span class="comment-author">${escapeHTML(c.author)}</span>
+          <span>${escapeHTML(c.text)}</span>
+        </div>
+      `).join('');
 
       return `
         <div class="post-card">
@@ -734,56 +1111,54 @@
             </div>
             ${followBtnHTML}
           </div>
-          <div class="post-content">${escapeHTML(post.content)}</div>
+          <div class="post-content">${formatContentWithTags(post.content)}</div>
           <div class="post-actions">
             <button class="action-btn ${post.isYoki ? 'yoki-active' : ''}" onclick="toggleYoki(${post.id})">
               <span>✨ 良き</span>
               <span>${post.yokiCount}</span>
             </button>
+            <button class="action-btn" onclick="toggleCommentBox('${prefix}-${post.id}')">
+              <span>💬 コメント</span>
+              <span>${post.comments.length}</span>
+            </button>
             <button class="action-btn ${post.isSaved ? 'save-active' : ''}" onclick="toggleSave(${post.id})">
               <span>📌 ${post.isSaved ? 'まとめ済み' : 'まとめる'}</span>
             </button>
+          </div>
+
+          <div class="comment-section" id="cmt-${prefix}-${post.id}">
+            <div>${commentsHTML}</div>
+            <div class="comment-input-row">
+              <input type="text" id="cmt-input-${prefix}-${post.id}" placeholder="コメントを書く..." onkeypress="if(event.key==='Enter') addComment(${post.id}, '${prefix}')">
+              <button class="btn-primary" onclick="addComment(${post.id}, '${prefix}')">送信</button>
+            </div>
           </div>
         </div>
       `;
     }
 
     // タイムライン描画
+    function setTimelineFilter(filter, btn) {
+      timelineFilter = filter;
+      btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts();
+    }
+
     function renderPosts() {
       const list = document.getElementById('postList');
       let filtered = posts;
       if (timelineFilter === 'following') {
         filtered = posts.filter(p => p.isMe || followingUsers.includes(p.author));
       }
-
       if (filtered.length === 0) {
         list.innerHTML = `<div class="empty-state">まだ表示できる投稿がありません。<br>気になる人をフォローしてみよう！</div>`;
         return;
       }
-      list.innerHTML = filtered.map(createPostCardHTML).join('');
+      list.innerHTML = filtered.map(p => createPostCardHTML(p, 'tl')).join('');
     }
 
-    // プロフィール内投稿描画
-    function renderProfilePosts() {
-      const list = document.getElementById('profilePostList');
-      let filtered = [];
-      if (profileTab === 'saved') {
-        filtered = posts.filter(p => p.isSaved);
-        if (filtered.length === 0) {
-          list.innerHTML = `<div class="empty-state">「📌 まとめる」を押したお気に入りの投稿がここに集まります。</div>`;
-          return;
-        }
-      } else {
-        filtered = posts.filter(p => p.isMe);
-        if (filtered.length === 0) {
-          list.innerHTML = `<div class="empty-state">まだ自分のつぶやきがありません。</div>`;
-          return;
-        }
-      }
-      list.innerHTML = filtered.map(createPostCardHTML).join('');
-    }
-
-    // 新規つぶやき追加
+    // 新規つぶやき
     function addPost() {
       const input = document.getElementById('postInput');
       const text = input.value.trim();
@@ -798,30 +1173,47 @@
         content: text,
         yokiCount: 0,
         isYoki: false,
-        isSaved: false
+        isSaved: false,
+        comments: []
       });
 
       input.value = '';
       renderPosts();
     }
 
-    // 「良き」ボタン切り替え
+    // 「良き」ボタン
     function toggleYoki(id) {
       const post = posts.find(p => p.id === id);
       if (!post) return;
       post.isYoki = !post.isYoki;
       post.yokiCount += post.isYoki ? 1 : -1;
-      renderPosts();
-      renderProfilePosts();
+      refreshAllViews();
     }
 
-    // 「まとめる」ボタン切り替え
+    // 「まとめる」ボタン
     function toggleSave(id) {
       const post = posts.find(p => p.id === id);
       if (!post) return;
       post.isSaved = !post.isSaved;
-      renderPosts();
-      renderProfilePosts();
+      refreshAllViews();
+    }
+
+    // コメント欄開閉＆追加
+    function toggleCommentBox(domId) {
+      const box = document.getElementById('cmt-' + domId);
+      if (box) box.classList.toggle('open');
+    }
+
+    function addComment(postId, prefix) {
+      const input = document.getElementById(`cmt-input-${prefix}-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = posts.find(p => p.id === postId);
+      if (post) {
+        post.comments.push({ author: myProfile.name, text: text });
+      }
+      refreshAllViews();
     }
 
     // フォロー切り替え
@@ -832,56 +1224,240 @@
         followingUsers.push(author);
       }
       updateFollowingCount();
-      renderPosts();
-      renderProfilePosts();
+      refreshAllViews();
     }
 
     function updateFollowingCount() {
       document.getElementById('followingCount').textContent = followingUsers.length;
     }
 
-    // プロフィール編集開閉・保存
+    // 検索機能（本文・ハッシュタグ・ユーザー対応）
+    function renderPopularTags() {
+      const tagSet = new Set(['#カフェ', '#夜更かし', '#布団の民', '#初心者案内']);
+      posts.forEach(p => {
+        const matches = p.content.match(/#[^\s#]+/g);
+        if (matches) matches.forEach(t => tagSet.add(t));
+      });
+      const container = document.getElementById('popularTags');
+      container.innerHTML = Array.from(tagSet).map(tag => 
+        `<span class="tag-chip" onclick="document.getElementById('searchInput').value='${tag}'; renderSearch();">${escapeHTML(tag)}</span>`
+      ).join('');
+    }
+
+    function setSearchTab(tab, btn) {
+      searchTab = tab;
+      btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSearch();
+    }
+
+    function renderSearch() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const resultsEl = document.getElementById('searchResults');
+
+      if (searchTab === 'posts') {
+        const matched = posts.filter(p => 
+          p.content.toLowerCase().includes(query) || p.author.toLowerCase().includes(query)
+        );
+        if (matched.length === 0) {
+          resultsEl.innerHTML = `<div class="empty-state">一致する投稿やタグが見つかりませんでした。</div>`;
+          return;
+        }
+        resultsEl.innerHTML = matched.map(p => createPostCardHTML(p, 'sr')).join('');
+      } else {
+        const matchedUsers = users.filter(u => 
+          u.name.toLowerCase().includes(query) || u.bio.toLowerCase().includes(query)
+        );
+        if (matchedUsers.length === 0) {
+          resultsEl.innerHTML = `<div class="empty-state">一致するユーザーが見つかりませんでした。</div>`;
+          return;
+        }
+        resultsEl.innerHTML = matchedUsers.map(u => {
+          const isFollowing = followingUsers.includes(u.name);
+          return `
+            <div class="user-card">
+              <div class="user-info">
+                <div class="avatar">${u.avatar}</div>
+                <div>
+                  <div class="post-user">${escapeHTML(u.name)}</div>
+                  <div style="font-size:12px; color:var(--text-sub);">${escapeHTML(u.bio)}</div>
+                </div>
+              </div>
+              <button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${escapeHTML(u.name)}')">
+                ${isFollowing ? 'フォロー中' : '＋フォロー'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // サークル機能（公式バッジ・加入時限定チャット）
+    function getBadgeHTML(isOfficial) {
+      if (!isOfficial) return '';
+      // badge.pngがない場合でもリボン絵文字にフォールバック
+      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span>🎀</span>'">`;
+    }
+
+    function renderCircles() {
+      const list = document.getElementById('circleList');
+      list.innerHTML = circles.map(c => `
+        <div class="circle-card">
+          <div class="circle-info">
+            <div class="circle-title-row">
+              ${getBadgeHTML(c.isOfficial)}
+              <h3>${escapeHTML(c.name)}</h3>
+            </div>
+            <p>${escapeHTML(c.desc)}</p>
+          </div>
+          <div class="circle-btns">
+            <button class="btn-outline ${c.joined ? 'joined' : ''}" onclick="toggleCircleJoin('${c.id}')">
+              ${c.joined ? '参加中' : '参加する'}
+            </button>
+            ${c.joined ? `<button class="btn-blue" onclick="openCircleChat('${c.id}')">💬 チャット</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCircleJoin(id) {
+      const circle = circles.find(c => c.id === id);
+      if (!circle) return;
+      circle.joined = !circle.joined;
+      renderCircles();
+    }
+
+    function toggleCreateCircle() {
+      document.getElementById('createCircleForm').classList.toggle('open');
+    }
+
+    function createCircle() {
+      const name = document.getElementById('newCircleName').value.trim();
+      const desc = document.getElementById('newCircleDesc').value.trim();
+      if (!name) return;
+
+      circles.push({
+        id: 'c' + Date.now(),
+        name: name,
+        desc: desc || 'みんなでゆるく話すサークル',
+        isOfficial: false,
+        joined: true,
+        messages: [
+          { sender: myProfile.name, text: 'サークルを作りました！気軽にお話ししましょ〜', isMe: true }
+        ]
+      });
+
+      document.getElementById('newCircleName').value = '';
+      document.getElementById('newCircleDesc').value = '';
+      document.getElementById('createCircleForm').classList.remove('open');
+      renderCircles();
+    }
+
+    // サークル専用チャットを開く・閉じる
+    function openCircleChat(id) {
+      const circle = circles.find(c => c.id === id);
+      if (!circle || !circle.joined) return;
+      activeCircleId = id;
+
+      document.getElementById('circleListView').style.display = 'none';
+      document.getElementById('circleChatView').style.display = 'block';
+      document.getElementById('chatRoomTitle').textContent = circle.name;
+      document.getElementById('chatRoomBadge').innerHTML = getBadgeHTML(circle.isOfficial);
+
+      renderCircleMessages();
+    }
+
+    function closeCircleChat() {
+      activeCircleId = null;
+      document.getElementById('circleChatView').style.display = 'none';
+      document.getElementById('circleListView').style.display = 'block';
+    }
+
+    function renderCircleMessages() {
+      const circle = circles.find(c => c.id === activeCircleId);
+      if (!circle) return;
+
+      const box = document.getElementById('circleChatBox');
+      box.innerHTML = circle.messages.map(m => `
+        <div class="msg ${m.isMe ? 'me' : 'other'}">
+          ${m.isMe ? '' : `<span class="msg-sender">${escapeHTML(m.sender)}</span>`}
+          ${escapeHTML(m.text)}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendCircleMessage() {
+      const input = document.getElementById('circleChatInput');
+      const text = input.value.trim();
+      if (!text || !activeCircleId) return;
+
+      const circle = circles.find(c => c.id === activeCircleId);
+      if (circle) {
+        circle.messages.push({ sender: myProfile.name, text: text, isMe: true });
+        renderCircleMessages();
+      }
+      input.value = '';
+    }
+
+    // 通知描画
+    function renderNotifications() {
+      const list = document.getElementById('notifList');
+      list.innerHTML = notifications.map(n => `
+        <div class="notif-card">
+          <div class="notif-icon">${n.icon}</div>
+          <div style="flex:1;">
+            <div>${escapeHTML(n.text)}</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">${n.time}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // マイページ（まとめた投稿・自分のつぶやき）
+    function setProfileTab(tab, btn) {
+      profileTab = tab;
+      btn.parentElement.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProfilePosts();
+    }
+
+    function renderProfilePosts() {
+      const list = document.getElementById('profilePostList');
+      let filtered = profileTab === 'saved' 
+        ? posts.filter(p => p.isSaved) 
+        : posts.filter(p => p.isMe);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">${profileTab === 'saved' ? '「📌 まとめる」を押した投稿がここに集まります。' : 'まだ自分のつぶやきがありません。'}</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(p => createPostCardHTML(p, 'pr')).join('');
+    }
+
     function toggleEditProfile() {
       document.getElementById('editForm').classList.toggle('open');
     }
 
     function saveProfile() {
-      const newAvatar = document.getElementById('editAvatar').value;
-      const newName = document.getElementById('editName').value.trim() || 'あなた';
-      const newBio = document.getElementById('editBio').value.trim();
+      myProfile.avatar = document.getElementById('editAvatar').value;
+      myProfile.name = document.getElementById('editName').value.trim() || 'あなた';
+      myProfile.bio = document.getElementById('editBio').value.trim();
 
-      myProfile.avatar = newAvatar;
-      myProfile.name = newName;
-      myProfile.bio = newBio;
-
-      document.getElementById('dispAvatar').textContent = newAvatar;
-      document.getElementById('dispName').textContent = newName;
-      document.getElementById('dispBio').textContent = newBio;
+      document.getElementById('dispAvatar').textContent = myProfile.avatar;
+      document.getElementById('dispName').textContent = myProfile.name;
+      document.getElementById('dispBio').textContent = myProfile.bio;
 
       document.getElementById('editForm').classList.remove('open');
+      refreshAllViews();
+    }
+
+    function refreshAllViews() {
       renderPosts();
       renderProfilePosts();
-    }
-
-    // サークル参加切り替え
-    function toggleJoin(btn) {
-      btn.classList.toggle('joined');
-      btn.textContent = btn.classList.contains('joined') ? '参加中' : '参加する';
-    }
-
-    // チャット送信
-    function sendMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-
-      const chatBox = document.getElementById('chatBox');
-      const msg = document.createElement('div');
-      msg.className = 'msg me';
-      msg.textContent = text;
-      chatBox.appendChild(msg);
-      chatBox.scrollTop = chatBox.scrollHeight;
-      input.value = '';
+      if (document.getElementById('search').classList.contains('active')) {
+        renderSearch();
+      }
     }
 
     function escapeHTML(str) {
