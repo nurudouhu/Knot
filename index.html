@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -41,7 +41,6 @@ html_content = """<!DOCTYPE html>
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* オープニング・タイピング演出（初回訪問時のみ表示） */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -109,7 +108,6 @@ html_content = """<!DOCTYPE html>
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
-    /* 認証・初回登録モーダル */
     #authScreen {
       display: none;
       position: fixed;
@@ -221,7 +219,6 @@ html_content = """<!DOCTYPE html>
       display: block;
     }
 
-    /* ヘッダー */
     header {
       background-color: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
@@ -268,7 +265,6 @@ html_content = """<!DOCTYPE html>
       white-space: nowrap;
     }
 
-    /* メインコンテナ */
     .container {
       width: 100%;
       max-width: 500px;
@@ -320,7 +316,6 @@ html_content = """<!DOCTYPE html>
       box-shadow: 0 2px 4px rgba(0,0,0,0.04);
     }
 
-    /* 投稿フォーム */
     .post-form {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -1028,7 +1023,6 @@ html_content = """<!DOCTYPE html>
       border: 1px dashed var(--border-color);
     }
 
-    /* ボトムナビ（ポップなカラフル記号SVG） */
     nav {
       position: fixed;
       bottom: 0;
@@ -1139,7 +1133,6 @@ html_content = """<!DOCTYPE html>
 </head>
 <body onclick="closeAllDropdowns()">
 
-  <!-- オープニング・タイピング演出（初めて入った人だけ表示） -->
   <div id="splashScreen" onclick="startTypingSequence()">
     <div class="typing-stage">
       <span id="typedLogoText"></span><span class="typing-caret" id="typingCaret"></span>
@@ -1147,7 +1140,6 @@ html_content = """<!DOCTYPE html>
     <div class="splash-prompt" id="splashPrompt">TAP TO OPEN knot</div>
   </div>
 
-  <!-- 初回登録 / ログイン画面 -->
   <div id="authScreen">
     <div class="auth-box">
       <div class="ob-logo">knot</div>
@@ -1160,7 +1152,6 @@ html_content = """<!DOCTYPE html>
 
       <div class="auth-error" id="authErrorBox"></div>
 
-      <!-- 新規登録フォーム -->
       <div id="registerFormArea">
         <div class="ob-step-title">
           <span>アカウント作成（重複なしの名前・ID・パスワード）</span>
@@ -1216,7 +1207,6 @@ html_content = """<!DOCTYPE html>
         </button>
       </div>
 
-      <!-- ログインフォーム -->
       <div id="loginFormArea" style="display:none;">
         <div class="ob-step-title">
           <span>IDとパスワードでログイン</span>
@@ -1250,8 +1240,6 @@ html_content = """<!DOCTYPE html>
   </header>
 
   <div class="container">
-    
-    <!-- 1. ホームタイムライン -->
     <section id="timeline" class="tab-content active">
       <div class="sub-tabs">
         <button class="sub-tab-btn active" onclick="setTimelineFilter('all', this)">すべて</button>
@@ -1269,7 +1257,6 @@ html_content = """<!DOCTYPE html>
       <div id="postList"></div>
     </section>
 
-    <!-- 2. さがす -->
     <section id="search" class="tab-content">
       <h2>さがす</h2>
       <div class="search-bar">
@@ -1286,7 +1273,6 @@ html_content = """<!DOCTYPE html>
       <div id="searchResults"></div>
     </section>
 
-    <!-- 3. サークル -->
     <section id="circles" class="tab-content">
       <div id="circleListView">
         <div class="circle-header-bar">
@@ -1327,13 +1313,11 @@ html_content = """<!DOCTYPE html>
       </div>
     </section>
 
-    <!-- 4. 通知 -->
     <section id="notifications" class="tab-content">
       <h2>お知らせ</h2>
       <div id="notifList"></div>
     </section>
 
-    <!-- 5. マイページ -->
     <section id="profile" class="tab-content">
       <div class="profile-card">
         <div class="profile-top">
@@ -1389,10 +1373,8 @@ html_content = """<!DOCTYPE html>
         <button class="btn-reset" onclick="resetAllData()">全データを初期化して最初からやり直す</button>
       </div>
     </section>
-
   </div>
 
-  <!-- ボトムナビ（ポップなカラフル記号SVG） -->
   <nav>
     <button class="nav-btn nav-home active" onclick="switchTab('timeline', this)">
       <div class="nav-icon-wrap">
@@ -1437,8 +1419,8 @@ html_content = """<!DOCTYPE html>
 
     const defaultState = {
       hasVisitedBefore: false,
-      currentUserId: null, // ログイン中のアカウントID（nullならログアウト状態）
-      accounts: [], // { loginId, password, name, avatarType, avatarValue, bio, followingUsers, blockedUsers, joinedCircleIds }
+      currentUserId: null,
+      accounts: [],
       tempAvatarType: 'preset',
       tempAvatarValue: 'K',
       users: [
@@ -1590,9 +1572,6 @@ html_content = """<!DOCTYPE html>
       return state.accounts.find(a => a.loginId === state.currentUserId) || null;
     }
 
-    // 起動時の画面制御：
-    // 1. 初めて入った人だけタイピング演出を表示
-    // 2. ログアウト状態／未登録状態なら認証モーダルを表示
     (function initBootFlow() {
       const currentAcc = getCurrentAccount();
       if (!state.hasVisitedBefore) {
@@ -1602,7 +1581,6 @@ html_content = """<!DOCTYPE html>
       }
     })();
 
-    // Web Audio API タイピング音
     let audioCtx = null;
     function playKeySound(isEnter = false) {
       try {
@@ -1685,11 +1663,11 @@ html_content = """<!DOCTYPE html>
       document.getElementById('loginPassInput').value = '';
 
       const grid = document.getElementById('obCircleGrid');
-      grid.innerHTML = state.circles.map((c, index) => `
-        <button type="button" class="ob-circle-chip ${index === 0 ? 'selected' : ''}" data-cid="${c.id}" onclick="toggleObCircle(this)">
-          ${index === 0 ? '参加中: ' : '+ '}${escapeHTML(c.name)}
-        </button>
-      `).join('');
+      grid.innerHTML = state.circles.map((c, index) => (
+        '<button type="button" class="ob-circle-chip ' + (index === 0 ? 'selected' : '') + '" data-cid="' + c.id + '" onclick="toggleObCircle(this)">' +
+        (index === 0 ? '参加中: ' : '+ ') + escapeHTML(c.name) +
+        '</button>'
+      )).join('');
 
       document.getElementById('authScreen').classList.add('active');
     }
@@ -1733,7 +1711,7 @@ html_content = """<!DOCTYPE html>
       reader.onload = function(e) {
         state.tempAvatarType = 'image';
         state.tempAvatarValue = e.target.result;
-        document.getElementById('obAvatarPreview').innerHTML = `<img src="${e.target.result}" alt="avatar">`;
+        document.getElementById('obAvatarPreview').innerHTML = '<img src="' + e.target.result + '" alt="avatar">';
       };
       reader.readAsDataURL(file);
     }
@@ -1750,15 +1728,13 @@ html_content = """<!DOCTYPE html>
       const cid = btn.getAttribute('data-cid');
       const circle = state.circles.find(c => c.id === cid);
       const isSel = btn.classList.contains('selected');
-      btn.textContent = `${isSel ? '参加中: ' : '+ '}${circle ? circle.name : ''}`;
+      btn.textContent = (isSel ? '参加中: ' : '+ ') + (circle ? circle.name : '');
     }
 
     function isDisplayNameTaken(name, excludeLoginId = null) {
       const normalized = name.trim().toLowerCase();
-      // 既存サンプルユーザーとの重複チェック
       const inSample = state.users.some(u => u.name.trim().toLowerCase() === normalized);
       if (inSample) return true;
-      // 登録済みアカウントとの重複チェック
       const inAccounts = state.accounts.some(
         a => a.loginId !== excludeLoginId && a.name.trim().toLowerCase() === normalized
       );
@@ -1823,7 +1799,7 @@ html_content = """<!DOCTYPE html>
       updateFollowingCount();
 
       document.getElementById('authScreen').classList.remove('active');
-      showToast(`${newAccount.name}さん、登録完了しました`);
+      showToast(newAccount.name + 'さん、登録完了しました');
     }
 
     function submitLogin() {
@@ -1853,7 +1829,7 @@ html_content = """<!DOCTYPE html>
       updateFollowingCount();
 
       document.getElementById('authScreen').classList.remove('active');
-      showToast(`${matched.name}さんとしてログインしました`);
+      showToast(matched.name + 'さんとしてログインしました');
     }
 
     function logoutAccount() {
@@ -1887,7 +1863,6 @@ html_content = """<!DOCTYPE html>
       location.reload();
     }
 
-    // 初期化
     syncProfileUI();
     updateCharCounter();
     renderPosts();
@@ -1929,7 +1904,7 @@ html_content = """<!DOCTYPE html>
       const acc = getCurrentAccount();
       if (!acc) return 'K';
       if (acc.avatarType === 'image') {
-        return `<img src="${acc.avatarValue}" alt="avatar">`;
+        return '<img src="' + acc.avatarValue + '" alt="avatar">';
       }
       return escapeHTML(acc.avatarValue || 'K');
     }
@@ -1980,7 +1955,10 @@ html_content = """<!DOCTYPE html>
 
     function formatContentWithTags(text) {
       const escaped = escapeHTML(text);
-      return escaped.replace(/(#[^\s#]+)/g, '<span class="hashtag" onclick="searchByTag(\\'$1\\')">$1</span>');
+      return escaped.replace(/(#[^\s#]+)/g, function(match) {
+        const safeTag = encodeURIComponent(match);
+        return '<span class="hashtag" onclick="searchByTag(decodeURIComponent(\'' + safeTag + '\'))">' + match + '</span>';
+      });
     }
 
     function searchByTag(tag) {
@@ -2019,7 +1997,7 @@ html_content = """<!DOCTYPE html>
         acc.followingUsers = acc.followingUsers.filter(u => u !== author);
         saveState();
         updateFollowingCount();
-        showToast(`${author}さんをブロックしました`);
+        showToast(author + 'さんをブロックしました');
         refreshAllViews();
       }
     }
@@ -2029,7 +2007,7 @@ html_content = """<!DOCTYPE html>
       if (!acc) return;
       acc.blockedUsers = acc.blockedUsers.filter(u => u !== author);
       saveState();
-      showToast(`${author}さんのブロックを解除しました`);
+      showToast(author + 'さんのブロックを解除しました');
       refreshAllViews();
     }
 
@@ -2048,9 +2026,9 @@ html_content = """<!DOCTYPE html>
           acc.followingUsers = acc.followingUsers.filter(u => u !== author);
           updateFollowingCount();
         }
-        showToast(`通報が5回に達したため、${author}さんは利用停止となりました`);
+        showToast('通報が5回に達したため、' + author + 'さんは利用停止となりました');
       } else {
-        showToast(`${author}さんを通報しました（${userObj.reportCount}/5）`);
+        showToast(author + 'さんを通報しました（' + userObj.reportCount + '/5）');
       }
       saveState();
       refreshAllViews();
@@ -2060,7 +2038,7 @@ html_content = """<!DOCTYPE html>
       const matchedAcc = state.accounts.find(a => a.loginId === post.authorId);
       if (matchedAcc) {
         if (matchedAcc.avatarType === 'image') {
-          return `<img src="${matchedAcc.avatarValue}" alt="avatar">`;
+          return '<img src="' + matchedAcc.avatarValue + '" alt="avatar">';
         }
         return escapeHTML(matchedAcc.avatarValue || 'K');
       }
@@ -2080,73 +2058,73 @@ html_content = """<!DOCTYPE html>
       const isFollowing = acc ? acc.followingUsers.includes(authorName) : false;
       const isYoki = acc && Array.isArray(post.yokiBy) ? post.yokiBy.includes(acc.loginId) : false;
       const isSaved = acc && Array.isArray(post.savedBy) ? post.savedBy.includes(acc.loginId) : false;
-      const menuId = `menu-${prefix}-${post.id}`;
+      const menuId = 'menu-' + prefix + '-' + post.id;
+      const safeAuthor = escapeHTML(authorName).replace(/'/g, '&#39;');
 
-      const rightControlsHTML = isMine ? `
-        <div class="header-right-actions">
-          <button class="btn-more" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
-          <div class="more-dropdown" id="${menuId}">
-            <button class="more-item danger" onclick="deletePost(${post.id})">投稿を削除</button>
-          </div>
-        </div>
-      ` : `
-        <div class="header-right-actions">
-          <button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${escapeHTML(authorName)}')">
-            ${isFollowing ? 'フォロー中' : '+ フォロー'}
-          </button>
-          <button class="btn-more" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
-          <div class="more-dropdown" id="${menuId}">
-            <button class="more-item" onclick="blockUser('${escapeHTML(authorName)}')">ブロックする</button>
-            <button class="more-item danger" onclick="reportUser('${escapeHTML(authorName)}')">通報する</button>
-          </div>
-        </div>
-      `;
+      const rightControlsHTML = isMine ? (
+        '<div class="header-right-actions">' +
+          '<button class="btn-more" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
+          '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item danger" onclick="deletePost(' + post.id + ')">投稿を削除</button>' +
+          '</div>' +
+        '</div>'
+      ) : (
+        '<div class="header-right-actions">' +
+          '<button class="btn-follow ' + (isFollowing ? 'following' : '') + '" onclick="toggleFollow(\'' + safeAuthor + '\')">' +
+            (isFollowing ? 'フォロー中' : '+ フォロー') +
+          '</button>' +
+          '<button class="btn-more" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
+          '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item" onclick="blockUser(\'' + safeAuthor + '\')">ブロックする</button>' +
+            '<button class="more-item danger" onclick="reportUser(\'' + safeAuthor + '\')">通報する</button>' +
+          '</div>' +
+        '</div>'
+      );
 
       const commentsHTML = post.comments
         .filter(c => isUserVisible(c.author))
-        .map(c => `
-          <div class="comment-item">
-            <span class="comment-author">${escapeHTML(c.author)}</span>
-            <span>${escapeHTML(c.text)}</span>
-          </div>
-        `).join('');
+        .map(c => (
+          '<div class="comment-item">' +
+            '<span class="comment-author">' + escapeHTML(c.author) + '</span>' +
+            '<span>' + escapeHTML(c.text) + '</span>' +
+          '</div>'
+        )).join('');
 
-      return `
-        <div class="post-card">
-          <div class="post-header">
-            <div class="user-info">
-              <div class="avatar">${authorAvatarHTML}</div>
-              <div>
-                <span class="post-user">${escapeHTML(authorName)}</span>
-                <span class="post-time">${post.time}</span>
-              </div>
-            </div>
-            ${rightControlsHTML}
-          </div>
-          <div class="post-content">${formatContentWithTags(post.content)}</div>
-          <div class="post-actions">
-            <button class="action-btn ${isYoki ? 'yoki-active' : ''}" onclick="toggleYoki(${post.id})">
-              <span>良き</span>
-              <span>${post.yokiCount}</span>
-            </button>
-            <button class="action-btn" onclick="toggleCommentBox('${prefix}-${post.id}')">
-              <span>コメント</span>
-              <span>${post.comments.length}</span>
-            </button>
-            <button class="action-btn ${isSaved ? 'save-active' : ''}" onclick="toggleSave(${post.id})">
-              <span>${isSaved ? 'まとめ済み' : 'まとめる'}</span>
-            </button>
-          </div>
-
-          <div class="comment-section" id="cmt-${prefix}-${post.id}">
-            <div>${commentsHTML}</div>
-            <div class="comment-input-row">
-              <input type="text" id="cmt-input-${prefix}-${post.id}" placeholder="コメントを書く..." onkeypress="if(event.key==='Enter') addComment(${post.id}, '${prefix}')">
-              <button class="btn-primary" onclick="addComment(${post.id}, '${prefix}')">送信</button>
-            </div>
-          </div>
-        </div>
-      `;
+      return (
+        '<div class="post-card">' +
+          '<div class="post-header">' +
+            '<div class="user-info">' +
+              '<div class="avatar">' + authorAvatarHTML + '</div>' +
+              '<div>' +
+                '<span class="post-user">' + escapeHTML(authorName) + '</span>' +
+                '<span class="post-time">' + post.time + '</span>' +
+              '</div>' +
+            '</div>' +
+            rightControlsHTML +
+          '</div>' +
+          '<div class="post-content">' + formatContentWithTags(post.content) + '</div>' +
+          '<div class="post-actions">' +
+            '<button class="action-btn ' + (isYoki ? 'yoki-active' : '') + '" onclick="toggleYoki(' + post.id + ')">' +
+              '<span>良き</span>' +
+              '<span>' + post.yokiCount + '</span>' +
+            '</button>' +
+            '<button class="action-btn" onclick="toggleCommentBox(\'' + prefix + '-' + post.id + '\')">' +
+              '<span>コメント</span>' +
+              '<span>' + post.comments.length + '</span>' +
+            '</button>' +
+            '<button class="action-btn ' + (isSaved ? 'save-active' : '') + '" onclick="toggleSave(' + post.id + ')">' +
+              '<span>' + (isSaved ? 'まとめ済み' : 'まとめる') + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="comment-section" id="cmt-' + prefix + '-' + post.id + '">' +
+            '<div>' + commentsHTML + '</div>' +
+            '<div class="comment-input-row">' +
+              '<input type="text" id="cmt-input-' + prefix + '-' + post.id + '" placeholder="コメントを書く..." onkeypress="if(event.key===\'Enter\') addComment(' + post.id + ', \'' + prefix + '\')">' +
+              '<button class="btn-primary" onclick="addComment(' + post.id + ', \'' + prefix + '\')">送信</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
     }
 
     function updateCharCounter() {
@@ -2155,7 +2133,7 @@ html_content = """<!DOCTYPE html>
       const submitBtn = document.getElementById('postSubmitBtn');
       const len = input.value.length;
 
-      counter.textContent = `${len} / ${MAX_POST_LENGTH}`;
+      counter.textContent = len + ' / ' + MAX_POST_LENGTH;
       if (len > MAX_POST_LENGTH) {
         counter.classList.add('over');
         submitBtn.disabled = true;
@@ -2183,7 +2161,7 @@ html_content = """<!DOCTYPE html>
         filtered = filtered.filter(p => p.authorId === acc.loginId || acc.followingUsers.includes(getAuthorDisplayName(p)));
       }
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state">表示できる投稿がありません。</div>`;
+        list.innerHTML = '<div class="empty-state">表示できる投稿がありません。</div>';
         return;
       }
       list.innerHTML = filtered.map(p => createPostCardHTML(p, 'tl')).join('');
@@ -2264,7 +2242,7 @@ html_content = """<!DOCTYPE html>
     function addComment(postId, prefix) {
       const acc = getCurrentAccount();
       if (!acc) return;
-      const input = document.getElementById(`cmt-input-${prefix}-${postId}`);
+      const input = document.getElementById('cmt-input-' + prefix + '-' + postId);
       const text = input.value.trim();
       if (!text) return;
 
@@ -2301,9 +2279,15 @@ html_content = """<!DOCTYPE html>
         if (matches) matches.forEach(t => tagSet.add(t));
       });
       const container = document.getElementById('popularTags');
-      container.innerHTML = Array.from(tagSet).map(tag => 
-        `<span class="tag-chip" onclick="document.getElementById('searchInput').value='${tag}'; renderSearch();">${escapeHTML(tag)}</span>`
-      ).join('');
+      container.innerHTML = Array.from(tagSet).map(tag => {
+        const safeTag = encodeURIComponent(tag);
+        return '<span class="tag-chip" onclick="applyPopularTag(decodeURIComponent(\'' + safeTag + '\'))">' + escapeHTML(tag) + '</span>';
+      }).join('');
+    }
+
+    function applyPopularTag(tag) {
+      document.getElementById('searchInput').value = tag;
+      renderSearch();
     }
 
     function setSearchTab(tab, btn) {
@@ -2326,7 +2310,7 @@ html_content = """<!DOCTYPE html>
             (p.content.toLowerCase().includes(query) || authorName.toLowerCase().includes(query));
         });
         if (matched.length === 0) {
-          resultsEl.innerHTML = `<div class="empty-state">一致する投稿やタグが見つかりませんでした。</div>`;
+          resultsEl.innerHTML = '<div class="empty-state">一致する投稿やタグが見つかりませんでした。</div>';
           return;
         }
         resultsEl.innerHTML = matched.map(p => createPostCardHTML(p, 'sr')).join('');
@@ -2337,37 +2321,38 @@ html_content = """<!DOCTYPE html>
             .filter(a => !acc || a.loginId !== acc.loginId)
             .map(a => ({ name: a.name, avatar: a.avatarType === 'preset' ? a.avatarValue : a.name.slice(0, 1), bio: a.bio }))
         ];
-        const matchedUsers = allUsers.filter(u => 
+        const matchedUsers = allUsers.filter(u =>
           isUserVisible(u.name) &&
           (u.name.toLowerCase().includes(query) || u.bio.toLowerCase().includes(query))
         );
         if (matchedUsers.length === 0) {
-          resultsEl.innerHTML = `<div class="empty-state">一致するユーザーが見つかりませんでした。</div>`;
+          resultsEl.innerHTML = '<div class="empty-state">一致するユーザーが見つかりませんでした。</div>';
           return;
         }
         resultsEl.innerHTML = matchedUsers.map(u => {
           const isFollowing = acc ? acc.followingUsers.includes(u.name) : false;
-          return `
-            <div class="user-card">
-              <div class="user-info">
-                <div class="avatar">${escapeHTML(u.avatar)}</div>
-                <div>
-                  <div class="post-user">${escapeHTML(u.name)}</div>
-                  <div style="font-size:12px; color:var(--text-sub);">${escapeHTML(u.bio)}</div>
-                </div>
-              </div>
-              <button class="btn-follow ${isFollowing ? 'following' : ''}" onclick="toggleFollow('${escapeHTML(u.name)}')">
-                ${isFollowing ? 'フォロー中' : '+ フォロー'}
-              </button>
-            </div>
-          `;
+          const safeName = escapeHTML(u.name).replace(/'/g, '&#39;');
+          return (
+            '<div class="user-card">' +
+              '<div class="user-info">' +
+                '<div class="avatar">' + escapeHTML(u.avatar) + '</div>' +
+                '<div>' +
+                  '<div class="post-user">' + escapeHTML(u.name) + '</div>' +
+                  '<div style="font-size:12px; color:var(--text-sub);">' + escapeHTML(u.bio) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button class="btn-follow ' + (isFollowing ? 'following' : '') + '" onclick="toggleFollow(\'' + safeName + '\')">' +
+                (isFollowing ? 'フォロー中' : '+ フォロー') +
+              '</button>' +
+            '</div>'
+          );
         }).join('');
       }
     }
 
     function getBadgeHTML(isOfficial) {
       if (!isOfficial) return '';
-      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span class=\\'official-text-badge\\'>公式</span>'">`;
+      return '<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML=\'<span class=&quot;official-text-badge&quot;>公式</span>\'">';
     }
 
     function isCircleJoined(circleId) {
@@ -2380,23 +2365,23 @@ html_content = """<!DOCTYPE html>
       const list = document.getElementById('circleList');
       list.innerHTML = state.circles.map(c => {
         const joined = isCircleJoined(c.id);
-        return `
-          <div class="circle-card">
-            <div class="circle-info">
-              <div class="circle-title-row">
-                ${getBadgeHTML(c.isOfficial)}
-                <h3>${escapeHTML(c.name)}</h3>
-              </div>
-              <p>${escapeHTML(c.desc)}</p>
-            </div>
-            <div class="circle-btns">
-              <button class="btn-outline ${joined ? 'joined' : ''}" onclick="toggleCircleJoin('${c.id}')">
-                ${joined ? '参加中' : '参加する'}
-              </button>
-              ${joined ? `<button class="btn-blue" onclick="openCircleChat('${c.id}')">チャット</button>` : ''}
-            </div>
-          </div>
-        `;
+        return (
+          '<div class="circle-card">' +
+            '<div class="circle-info">' +
+              '<div class="circle-title-row">' +
+                getBadgeHTML(c.isOfficial) +
+                '<h3>' + escapeHTML(c.name) + '</h3>' +
+              '</div>' +
+              '<p>' + escapeHTML(c.desc) + '</p>' +
+            '</div>' +
+            '<div class="circle-btns">' +
+              '<button class="btn-outline ' + (joined ? 'joined' : '') + '" onclick="toggleCircleJoin(\'' + c.id + '\')">' +
+                (joined ? '参加中' : '参加する') +
+              '</button>' +
+              (joined ? '<button class="btn-blue" onclick="openCircleChat(\'' + c.id + '\')">チャット</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
       }).join('');
     }
 
@@ -2490,7 +2475,7 @@ html_content = """<!DOCTYPE html>
       });
 
       if (visibleMsgs.length === 0) {
-        box.innerHTML = `<div class="empty-state">まだ表示できるメッセージがありません。</div>`;
+        box.innerHTML = '<div class="empty-state">まだ表示できるメッセージがありません。</div>';
         return;
       }
 
@@ -2499,30 +2484,31 @@ html_content = """<!DOCTYPE html>
         const isMine = acc && m.senderId === acc.loginId;
         const senderAcc = state.accounts.find(a => a.loginId === m.senderId);
         const senderName = senderAcc ? senderAcc.name : m.sender;
-        const menuId = `chat-menu-${msgId}`;
+        const safeSender = escapeHTML(senderName).replace(/'/g, '&#39;');
+        const menuId = 'chat-menu-' + msgId;
 
-        const menuHTML = isMine ? `
-          <button class="msg-more-btn" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
-          <div class="more-dropdown" id="${menuId}">
-            <button class="more-item danger" onclick="deleteCircleMessage('${msgId}')">発言を削除</button>
-          </div>
-        ` : `
-          <button class="msg-more-btn" onclick="toggleMoreMenu(event, '${menuId}')">...</button>
-          <div class="more-dropdown" id="${menuId}">
-            <button class="more-item" onclick="blockUser('${escapeHTML(senderName)}')">ブロックする</button>
-            <button class="more-item danger" onclick="reportUser('${escapeHTML(senderName)}')">通報する</button>
-          </div>
-        `;
+        const menuHTML = isMine ? (
+          '<button class="msg-more-btn" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
+          '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item danger" onclick="deleteCircleMessage(\'' + msgId + '\')">発言を削除</button>' +
+          '</div>'
+        ) : (
+          '<button class="msg-more-btn" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
+          '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item" onclick="blockUser(\'' + safeSender + '\')">ブロックする</button>' +
+            '<button class="more-item danger" onclick="reportUser(\'' + safeSender + '\')">通報する</button>' +
+          '</div>'
+        );
 
-        return `
-          <div class="msg ${isMine ? 'me' : 'other'}">
-            <div class="msg-top-row">
-              <span class="msg-sender">${isMine ? '自分' : escapeHTML(senderName)}</span>
-              ${menuHTML}
-            </div>
-            <div>${escapeHTML(m.text)}</div>
-          </div>
-        `;
+        return (
+          '<div class="msg ' + (isMine ? 'me' : 'other') + '">' +
+            '<div class="msg-top-row">' +
+              '<span class="msg-sender">' + (isMine ? '自分' : escapeHTML(senderName)) + '</span>' +
+              menuHTML +
+            '</div>' +
+            '<div>' + escapeHTML(m.text) + '</div>' +
+          '</div>'
+        );
       }).join('');
       box.scrollTop = box.scrollHeight;
     }
@@ -2550,15 +2536,15 @@ html_content = """<!DOCTYPE html>
 
     function renderNotifications() {
       const list = document.getElementById('notifList');
-      list.innerHTML = state.notifications.map(n => `
-        <div class="notif-card">
-          <div class="notif-tag">${escapeHTML(n.tag)}</div>
-          <div style="flex:1;">
-            <div>${escapeHTML(n.text)}</div>
-            <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">${n.time}</div>
-          </div>
-        </div>
-      `).join('');
+      list.innerHTML = state.notifications.map(n => (
+        '<div class="notif-card">' +
+          '<div class="notif-tag">' + escapeHTML(n.tag) + '</div>' +
+          '<div style="flex:1;">' +
+            '<div>' + escapeHTML(n.text) + '</div>' +
+            '<div style="font-size:11px; color:var(--text-sub); margin-top:2px;">' + n.time + '</div>' +
+          '</div>' +
+        '</div>'
+      )).join('');
     }
 
     function setProfileTab(tab, btn) {
@@ -2572,30 +2558,33 @@ html_content = """<!DOCTYPE html>
       const acc = getCurrentAccount();
       const list = document.getElementById('profilePostList');
       if (!acc) {
-        list.innerHTML = `<div class="empty-state">ログインすると表示されます。</div>`;
+        list.innerHTML = '<div class="empty-state">ログインすると表示されます。</div>';
         return;
       }
 
       if (profileTab === 'blocked') {
         if (acc.blockedUsers.length === 0) {
-          list.innerHTML = `<div class="empty-state">現在ブロックしているユーザーはいません。</div>`;
+          list.innerHTML = '<div class="empty-state">現在ブロックしているユーザーはいません。</div>';
           return;
         }
-        list.innerHTML = acc.blockedUsers.map(uName => `
-          <div class="user-card">
-            <div class="post-user">${escapeHTML(uName)}</div>
-            <button class="btn-outline" onclick="unblockUser('${escapeHTML(uName)}')">ブロック解除</button>
-          </div>
-        `).join('');
+        list.innerHTML = acc.blockedUsers.map(uName => {
+          const safeName = escapeHTML(uName).replace(/'/g, '&#39;');
+          return (
+            '<div class="user-card">' +
+              '<div class="post-user">' + escapeHTML(uName) + '</div>' +
+              '<button class="btn-outline" onclick="unblockUser(\'' + safeName + '\')">ブロック解除</button>' +
+            '</div>'
+          );
+        }).join('');
         return;
       }
 
-      let filtered = profileTab === 'saved' 
-        ? state.posts.filter(p => Array.isArray(p.savedBy) && p.savedBy.includes(acc.loginId) && isUserVisible(getAuthorDisplayName(p))) 
+      let filtered = profileTab === 'saved'
+        ? state.posts.filter(p => Array.isArray(p.savedBy) && p.savedBy.includes(acc.loginId) && isUserVisible(getAuthorDisplayName(p)))
         : state.posts.filter(p => p.authorId === acc.loginId);
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state">${profileTab === 'saved' ? 'まとめた投稿はまだありません。' : '自分の投稿はまだありません。'}</div>`;
+        list.innerHTML = '<div class="empty-state">' + (profileTab === 'saved' ? 'まとめた投稿はまだありません。' : '自分の投稿はまだありません。') + '</div>';
         return;
       }
       list.innerHTML = filtered.map(p => createPostCardHTML(p, 'pr')).join('');
@@ -2642,15 +2631,13 @@ html_content = """<!DOCTYPE html>
     }
 
     function escapeHTML(str) {
-      return String(str).replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-      }[tag]));
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;');
     }
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("Saved index.html successfully")
