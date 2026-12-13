@@ -271,7 +271,7 @@
       margin: 0 auto;
       flex: 1;
       padding: 16px;
-      padding-bottom: 88px;
+      padding-bottom: 74px;
     }
 
     .tab-content {
@@ -486,13 +486,13 @@
     .more-dropdown {
       display: none;
       position: absolute;
-      top: 26px;
+      top: 22px;
       right: 0;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-      z-index: 60;
+      z-index: 80;
       min-width: 145px;
       overflow: hidden;
     }
@@ -507,7 +507,7 @@
       text-align: left;
       background: none;
       border: none;
-      padding: 10px 14px;
+      padding: 9px 14px;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
@@ -749,6 +749,16 @@
       color: #fff;
     }
 
+    #circleChatView {
+      display: none;
+    }
+
+    #circleChatView.active-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .chat-room-header {
       display: flex;
       align-items: center;
@@ -756,8 +766,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 8px 12px;
     }
 
     .btn-back {
@@ -772,21 +781,20 @@
     }
 
     .chat-box {
-      height: 360px;
+      height: 410px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 14px;
+      padding: 12px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
     }
 
     .msg {
-      max-width: 82%;
-      padding: 9px 12px;
+      max-width: 84%;
+      padding: 8px 12px;
       border-radius: 14px;
       font-size: 13px;
       word-break: break-word;
@@ -802,6 +810,22 @@
     .msg.me {
       align-self: flex-end;
       background-color: var(--accent-blue-soft);
+    }
+
+    .msg-reply-quote {
+      background: rgba(255, 255, 255, 0.72);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .msg-reply-quote-author {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1px;
     }
 
     .msg-top-row {
@@ -835,6 +859,40 @@
       background: rgba(0,0,0,0.05);
     }
 
+    .reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: var(--text-main);
+    }
+
+    .reply-banner.active {
+      display: flex;
+    }
+
+    .reply-banner-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .reply-cancel-btn {
+      background: none;
+      border: none;
+      color: #0284C7;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .chat-input-area {
       display: flex;
       gap: 8px;
@@ -845,7 +903,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 20px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-size: 13px;
       outline: none;
     }
@@ -1033,7 +1091,7 @@
       border-top: 1px solid var(--border-color);
       display: flex;
       justify-content: space-around;
-      padding: 8px 0 10px;
+      padding: 7px 0 8px;
       z-index: 100;
     }
 
@@ -1045,7 +1103,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       font-weight: 700;
       flex: 1;
@@ -1295,7 +1353,7 @@
         <div id="circleList"></div>
       </div>
 
-      <div id="circleChatView" style="display:none;">
+      <div id="circleChatView">
         <div class="chat-room-header">
           <button class="btn-back" onclick="closeCircleChat()">一覧へ</button>
           <div style="display:flex; align-items:center; gap:6px;">
@@ -1305,6 +1363,11 @@
         </div>
 
         <div class="chat-box" id="circleChatBox"></div>
+
+        <div class="reply-banner" id="replyBanner">
+          <span class="reply-banner-text" id="replyBannerText"></span>
+          <button type="button" class="reply-cancel-btn" onclick="cancelReplyTarget()">✕</button>
+        </div>
 
         <div class="chat-input-area">
           <input type="text" id="circleChatInput" placeholder="サークル内にメッセージを送る（絵文字OK）" onkeypress="if(event.key==='Enter') sendCircleMessage()">
@@ -1327,7 +1390,7 @@
         <div class="profile-name" id="dispName">ゲスト</div>
         <div class="profile-bio" id="dispBio">のんびりマイペースにつぶやきます。</div>
         <div class="profile-stats">
-          <span id="followingCount">1</span>フォロー中
+          <span id="followingCount">0</span>フォロー中
         </div>
 
         <div class="edit-form" id="editForm">
@@ -1415,7 +1478,7 @@
 
   <script>
     const MAX_POST_LENGTH = 140;
-    const STORAGE_KEY = 'knot_app_state_v4';
+    const STORAGE_KEY = 'knot_app_state_v5';
 
     const defaultState = {
       hasVisitedBefore: false,
@@ -1423,141 +1486,19 @@
       accounts: [],
       tempAvatarType: 'preset',
       tempAvatarValue: 'K',
-      users: [
-        { name: 'ほうじ茶メモ', avatar: 'H', bio: '温かい飲み物と本が好きです。', reportCount: 0, suspended: false },
-        { name: '深夜レコード', avatar: 'R', bio: '夜にアコースティックやアンビエントを聴きます。', reportCount: 0, suspended: false },
-        { name: 'お布団ログ', avatar: 'F', bio: '休日は部屋でゆっくり過ごすことが多いです。', reportCount: 0, suspended: false },
-        { name: 'knot運営', avatar: 'K', bio: 'knotの案内アカウントです。', reportCount: 0, suspended: false }
-      ],
-      posts: [
-        {
-          id: 1,
-          author: 'ほうじ茶メモ',
-          authorId: 'sys_houjicha',
-          avatar: 'H',
-          time: '3分前',
-          content: '今日淹れたほうじ茶ラテが香ばしくてよかった。みんなは何飲んでる？ #カフェ #おうち時間',
-          yokiCount: 4,
-          yokiBy: [],
-          savedBy: [],
-          comments: [
-            { author: '深夜レコード', text: 'ほうじ茶ラテいいなぁ、今から淹れようかな' }
-          ]
-        },
-        {
-          id: 2,
-          author: '深夜レコード',
-          authorId: 'sys_record',
-          avatar: 'R',
-          time: '12分前',
-          content: '雨の日の夜に聴くアコースティックギターの音が心地よい #夜更かし #音楽',
-          yokiCount: 7,
-          yokiBy: [],
-          savedBy: [],
-          comments: []
-        },
-        {
-          id: 3,
-          author: 'お布団ログ',
-          authorId: 'sys_futon',
-          avatar: 'F',
-          time: '25分前',
-          content: '布団の中でゆっくり過ごす休日が一番落ち着く #布団の民 #まったり',
-          yokiCount: 9,
-          yokiBy: [],
-          savedBy: [],
-          comments: []
-        },
-        {
-          id: 4,
-          author: 'knot運営',
-          authorId: 'sys_admin',
-          avatar: 'K',
-          time: '1時間前',
-          content: 'knotへようこそ。気になるサークルに入ってのんびり話してみよう #初心者案内',
-          yokiCount: 15,
-          yokiBy: [],
-          savedBy: [],
-          comments: []
-        }
-      ],
+      users: [],
+      posts: [],
       circles: [
-        {
-          id: 'c1',
-          name: '初心者案内板',
-          desc: 'まずはここ。knotの使い方や挨拶のための場所',
-          isOfficial: true,
-          messages: [
-            { id: 'm1', sender: 'knot運営', senderId: 'sys_admin', text: 'knotへようこそ。まずはここで気軽に挨拶してみてください' }
-          ]
-        },
-        {
-          id: 'c2',
-          name: '深夜テンション秘密基地',
-          desc: '夜更かしさんたちの自由でゆるい語り場',
-          isOfficial: true,
-          messages: [
-            { id: 'm2', sender: '深夜レコード', senderId: 'sys_record', text: '深夜の静かな時間って落ち着くよね' }
-          ]
-        },
-        {
-          id: 'c3',
-          name: '暇組',
-          desc: '特に用事はないけど誰かと話したい人の集まり',
-          isOfficial: true,
-          messages: [
-            { id: 'm3', sender: 'ほうじ茶メモ', senderId: 'sys_houjicha', text: '少し手が空いたので雑談しましょう' }
-          ]
-        },
-        {
-          id: 'c4',
-          name: '寂しい人間の会',
-          desc: 'ちょっと誰かの気配を感じたいときの居場所',
-          isOfficial: true,
-          messages: [
-            { id: 'm4', sender: 'knot運営', senderId: 'sys_admin', text: '一言だけでも、眺めているだけでも大丈夫な場所です' }
-          ]
-        },
-        {
-          id: 'c5',
-          name: '作業部屋',
-          desc: '勉強・課題・創作などを進める部屋',
-          isOfficial: true,
-          messages: [
-            { id: 'm5', sender: '深夜レコード', senderId: 'sys_record', text: '今から30分だけ作業を進めます' }
-          ]
-        },
-        {
-          id: 'c6',
-          name: 'おなかすいた部',
-          desc: '美味しいもの・カフェ・食事の共有',
-          isOfficial: true,
-          messages: [
-            { id: 'm6', sender: 'ほうじ茶メモ', senderId: 'sys_houjicha', text: '最近行ったカフェのプリンが忘れられない' }
-          ]
-        },
-        {
-          id: 'c7',
-          name: 'ぬまり組',
-          desc: '推しや趣味に深くハマっている人たちの語らい',
-          isOfficial: true,
-          messages: [
-            { id: 'm7', sender: '深夜レコード', senderId: 'sys_record', text: '好きな作品やテーマについて語り合いましょう' }
-          ]
-        },
-        {
-          id: 'c8',
-          name: '布団の民の村',
-          desc: 'お布団の中でまったり過ごす住民たちの村',
-          isOfficial: true,
-          messages: [
-            { id: 'm8', sender: 'お布団ログ', senderId: 'sys_futon', text: '今日も布団から出られずまったり中です' }
-          ]
-        }
+        { id: 'c1', name: '初心者案内板', desc: 'まずはここ。knotの使い方や挨拶のための場所', isOfficial: true, messages: [] },
+        { id: 'c2', name: '深夜テンション秘密基地', desc: '夜更かしさんたちの自由でゆるい語り場', isOfficial: true, messages: [] },
+        { id: 'c3', name: '暇組', desc: '特に用事はないけど誰かと話したい人の集まり', isOfficial: true, messages: [] },
+        { id: 'c4', name: '寂しい人間の会', desc: 'ちょっと誰かの気配を感じたいときの居場所', isOfficial: true, messages: [] },
+        { id: 'c5', name: '作業部屋', desc: '勉強・課題・創作などを進める部屋', isOfficial: true, messages: [] },
+        { id: 'c6', name: 'おなかすいた部', desc: '美味しいもの・カフェ・食事の共有', isOfficial: true, messages: [] },
+        { id: 'c7', name: 'ぬまり組', desc: '推しや趣味に深くハマっている人たちの語らい', isOfficial: true, messages: [] },
+        { id: 'c8', name: '布団の民の村', desc: 'お布団の中でまったり過ごす住民たちの村', isOfficial: true, messages: [] }
       ],
-      notifications: [
-        { tag: '案内', text: 'knotへようこそ。気になるサークルに参加してみましょう', time: 'たった今' }
-      ]
+      notifications: []
     };
 
     let state = loadState();
@@ -1565,6 +1506,7 @@
     let searchTab = 'posts';
     let profileTab = 'saved';
     let activeCircleId = null;
+    let replyTarget = null;
     let isTypingRunning = false;
 
     function getCurrentAccount() {
@@ -1783,7 +1725,7 @@
         avatarType: state.tempAvatarType,
         avatarValue: state.tempAvatarValue,
         bio: bioVal || 'knotはじめました。ゆるくお話ししましょう。',
-        followingUsers: ['ほうじ茶メモ'],
+        followingUsers: [],
         blockedUsers: [],
         joinedCircleIds: joinedCircleIds
       };
@@ -2161,7 +2103,7 @@
         filtered = filtered.filter(p => p.authorId === acc.loginId || acc.followingUsers.includes(getAuthorDisplayName(p)));
       }
       if (filtered.length === 0) {
-        list.innerHTML = '<div class="empty-state">表示できる投稿がありません。</div>';
+        list.innerHTML = '<div class="empty-state">まだ投稿がありません。上のフォームからつぶやいてみましょう。</div>';
         return;
       }
       list.innerHTML = filtered.map(p => createPostCardHTML(p, 'tl')).join('');
@@ -2273,7 +2215,7 @@
     }
 
     function renderPopularTags() {
-      const tagSet = new Set(['#カフェ', '#夜更かし', '#布団の民', '#初心者案内']);
+      const tagSet = new Set();
       state.posts.filter(p => isUserVisible(getAuthorDisplayName(p))).forEach(p => {
         const matches = p.content.match(/#[^\s#]+/g);
         if (matches) matches.forEach(t => tagSet.add(t));
@@ -2392,6 +2334,7 @@
 
       if (acc.joinedCircleIds.includes(id)) {
         acc.joinedCircleIds = acc.joinedCircleIds.filter(cid => cid !== id);
+        if (activeCircleId === id) closeCircleChat();
       } else {
         acc.joinedCircleIds.push(id);
       }
@@ -2416,9 +2359,7 @@
         name: name,
         desc: desc || 'みんなでゆるく話すサークル',
         isOfficial: false,
-        messages: [
-          { id: 'm' + Date.now(), sender: acc.name, senderId: acc.loginId, text: 'サークルを作成しました。気軽にお話ししましょう。' }
-        ]
+        messages: []
       });
 
       if (!Array.isArray(acc.joinedCircleIds)) acc.joinedCircleIds = [];
@@ -2435,9 +2376,11 @@
       const circle = state.circles.find(c => c.id === id);
       if (!circle || !isCircleJoined(id)) return;
       activeCircleId = id;
+      cancelReplyTarget();
 
       document.getElementById('circleListView').style.display = 'none';
-      document.getElementById('circleChatView').style.display = 'block';
+      const chatView = document.getElementById('circleChatView');
+      chatView.classList.add('active-chat');
       document.getElementById('chatRoomTitle').textContent = circle.name;
       document.getElementById('chatRoomBadge').innerHTML = getBadgeHTML(circle.isOfficial);
 
@@ -2446,8 +2389,42 @@
 
     function closeCircleChat() {
       activeCircleId = null;
-      document.getElementById('circleChatView').style.display = 'none';
+      cancelReplyTarget();
+      const chatView = document.getElementById('circleChatView');
+      chatView.classList.remove('active-chat');
       document.getElementById('circleListView').style.display = 'block';
+    }
+
+    function setReplyTarget(msgId) {
+      const circle = state.circles.find(c => c.id === activeCircleId);
+      if (!circle) return;
+      const target = circle.messages.find(m => m.id === msgId);
+      if (!target) return;
+
+      const acc = getCurrentAccount();
+      const isMine = acc && target.senderId === acc.loginId;
+      const senderAcc = state.accounts.find(a => a.loginId === target.senderId);
+      const senderName = isMine ? '自分' : (senderAcc ? senderAcc.name : target.sender);
+
+      replyTarget = {
+        id: target.id,
+        sender: senderName,
+        text: target.text
+      };
+
+      const banner = document.getElementById('replyBanner');
+      const bannerText = document.getElementById('replyBannerText');
+      bannerText.textContent = '↩ ' + senderName + ' に返信中：' + target.text;
+      banner.classList.add('active');
+      document.getElementById('circleChatInput').focus();
+    }
+
+    function cancelReplyTarget() {
+      replyTarget = null;
+      const banner = document.getElementById('replyBanner');
+      const bannerText = document.getElementById('replyBannerText');
+      if (banner) banner.classList.remove('active');
+      if (bannerText) bannerText.textContent = '';
     }
 
     function deleteCircleMessage(msgId) {
@@ -2475,7 +2452,7 @@
       });
 
       if (visibleMsgs.length === 0) {
-        box.innerHTML = '<div class="empty-state">まだ表示できるメッセージがありません。</div>';
+        box.innerHTML = '<div class="empty-state">まだメッセージがありません。最初のひとことを送ってみましょう。</div>';
         return;
       }
 
@@ -2487,14 +2464,23 @@
         const safeSender = escapeHTML(senderName).replace(/'/g, '&#39;');
         const menuId = 'chat-menu-' + msgId;
 
+        const quoteHTML = m.replyTo ? (
+          '<div class="msg-reply-quote">' +
+            '<div class="msg-reply-quote-author">↩ ' + escapeHTML(m.replyTo.sender) + '</div>' +
+            '<div>' + escapeHTML(m.replyTo.text) + '</div>' +
+          '</div>'
+        ) : '';
+
         const menuHTML = isMine ? (
           '<button class="msg-more-btn" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
           '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item" onclick="setReplyTarget(\'' + msgId + '\')">返信する</button>' +
             '<button class="more-item danger" onclick="deleteCircleMessage(\'' + msgId + '\')">発言を削除</button>' +
           '</div>'
         ) : (
           '<button class="msg-more-btn" onclick="toggleMoreMenu(event, \'' + menuId + '\')">...</button>' +
           '<div class="more-dropdown" id="' + menuId + '">' +
+            '<button class="more-item" onclick="setReplyTarget(\'' + msgId + '\')">返信する</button>' +
             '<button class="more-item" onclick="blockUser(\'' + safeSender + '\')">ブロックする</button>' +
             '<button class="more-item danger" onclick="reportUser(\'' + safeSender + '\')">通報する</button>' +
           '</div>'
@@ -2506,6 +2492,7 @@
               '<span class="msg-sender">' + (isMine ? '自分' : escapeHTML(senderName)) + '</span>' +
               menuHTML +
             '</div>' +
+            quoteHTML +
             '<div>' + escapeHTML(m.text) + '</div>' +
           '</div>'
         );
@@ -2522,13 +2509,22 @@
 
       const circle = state.circles.find(c => c.id === activeCircleId);
       if (circle) {
-        circle.messages.push({
+        const newMsg = {
           id: 'm' + Date.now(),
           sender: acc.name,
           senderId: acc.loginId,
           text: text
-        });
+        };
+        if (replyTarget) {
+          newMsg.replyTo = {
+            id: replyTarget.id,
+            sender: replyTarget.sender,
+            text: replyTarget.text
+          };
+        }
+        circle.messages.push(newMsg);
         saveState();
+        cancelReplyTarget();
         renderCircleMessages();
       }
       input.value = '';
@@ -2536,6 +2532,10 @@
 
     function renderNotifications() {
       const list = document.getElementById('notifList');
+      if (!state.notifications || state.notifications.length === 0) {
+        list.innerHTML = '<div class="empty-state">現在お知らせはありません。</div>';
+        return;
+      }
       list.innerHTML = state.notifications.map(n => (
         '<div class="notif-card">' +
           '<div class="notif-tag">' + escapeHTML(n.tag) + '</div>' +
