@@ -41,18 +41,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* オープニング・タイピング演出 */
+    /* オープニング・タイピング演出（初回訪問時のみ表示） */
     #splashScreen {
       position: fixed;
       inset: 0;
       background-color: #FFFFFF;
       z-index: 999;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splashScreen.show-splash {
+      display: flex;
     }
 
     #splashScreen.fade-out {
@@ -905,7 +909,7 @@
       color: var(--text-sub);
     }
 
-    .btn-google {
+    .btn-auth-action {
       width: 100%;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
@@ -1101,7 +1105,7 @@
 </head>
 <body onclick="closeAllDropdowns()">
 
-  <!-- オープニング・タイピング演出 -->
+  <!-- オープニング・タイピング演出（初回訪問時のみ表示） -->
   <div id="splashScreen" onclick="startTypingSequence()">
     <div class="typing-stage">
       <span id="typedLogoText"></span><span class="typing-caret" id="typingCaret"></span>
@@ -1166,7 +1170,7 @@
       <div class="logo">knot</div>
       <div class="tagline">ゆるいつながりの居場所</div>
     </div>
-    <button class="header-auth-btn" id="headerAuthBtn" onclick="handleGoogleAuth()">Googleログイン</button>
+    <button class="header-auth-btn" id="headerAuthBtn" onclick="handleEmailAuth()">メールログイン</button>
   </header>
 
   <div class="container">
@@ -1268,7 +1272,7 @@
 
         <div class="account-box">
           <div class="account-status-text" id="accountStatusText">保存モード：ブラウザ内保存（Supabase未接続）</div>
-          <button class="btn-google" id="profileGoogleBtn" onclick="handleGoogleAuth()">Googleアカウントでログイン / 連携</button>
+          <button class="btn-auth-action" id="profileAuthBtn" onclick="handleEmailAuth()">メールアドレスでログイン / 連携</button>
         </div>
 
         <div class="edit-form" id="editForm">
@@ -1349,30 +1353,31 @@
 
     <button class="nav-btn nav-profile" onclick="switchTab('profile', this)">
       <div class="nav-icon-wrap">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <span>マイページ</span>
     </button>
   </nav>
 
-  <!-- Supabase JS（本格化時に下の SUPABASE_CONFIG を設定して有効化可能） -->
+  <!-- Supabase JS（下の SUPABASE_CONFIG に URL と publishable/anon キーを入れるとメール認証が有効になります） -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const MAX_POST_LENGTH = 140;
-    const STORAGE_KEY = 'knot_app_state_v2';
+    const STORAGE_KEY = 'knot_app_state_v3';
 
-    // 本格化用：Supabaseプロジェクト作成後にURLとAnon Keyを設定するとOAuth/DB連携の土台に使えます
+    // ★ここにあなたのSupabaseの Project URL と publishable(anon) キーを入れてください
     const SUPABASE_CONFIG = {
-      url: 'https://ziiigikkppvmuzziuqwn.supabase.co',
-      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InppaWlnaWtrcHB2bXV6eml1cXduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNjUxNzMsImV4cCI6MjExMjY0MTE3M30.LShVQIotoYbNjdBaO13JVC2VZKg41Bacu4W6YtNbnhI'
+      url: '',
+      anonKey: ''
     };
+
     const supabaseClient = (window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey)
       ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
       : null;
 
     const defaultState = {
       hasOnboarded: false,
-      googleAccount: null, // 例: { email: 'user@gmail.com', name: 'Googleユーザー' }
+      emailAccount: null,
       myProfile: {
         name: 'ゲスト',
         avatarType: 'preset',
@@ -1535,6 +1540,11 @@
     let activeCircleId = null;
     let isTypingRunning = false;
 
+    // 初めて入った人だけタイピング画面を表示（2回目以降は非表示）
+    if (!state.hasOnboarded) {
+      document.getElementById('splashScreen').classList.add('show-splash');
+    }
+
     // Web Audio API タイピング音
     let audioCtx = null;
     function playKeySound(isEnter = false) {
@@ -1660,57 +1670,83 @@
       showToast(`${state.myProfile.name}さん、knotへようこそ`);
     }
 
-    // Googleログイン処理（Supabase設定時はOAuth、未設定時はローカル連携シミュレーション）
-    async function handleGoogleAuth() {
-      if (supabaseClient) {
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: window.location.href }
-        });
-        if (error) {
-          showToast('Googleログインの起動に失敗しました');
+    // メール認証（Supabase接続時はマジックリンク送信、未設定時はローカル確認）
+    async function handleEmailAuth() {
+      if (!supabaseClient) {
+        if (state.emailAccount) {
+          state.emailAccount = null;
+          saveState();
+          syncAuthUI();
+          showToast('メール連携を解除しました');
+          return;
         }
-        return;
-      }
+        const demoMail = prompt('ログイン用メールアドレスを入力してください（Supabase未接続のローカル確認）', 'member@example.com');
+        if (!demoMail || !demoMail.trim()) return;
 
-      if (state.googleAccount) {
-        state.googleAccount = null;
+        state.emailAccount = { email: demoMail.trim() };
         saveState();
         syncAuthUI();
-        showToast('Googleアカウント連携を解除しました');
+        showToast('ログイン状態を反映しました（ローカル確認モード）');
         return;
       }
 
-      const inputEmail = prompt('連携するGoogleアカウントのメールアドレスを入力してください（デモ連携）', 'member@gmail.com');
-      if (!inputEmail || !inputEmail.trim()) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        await supabaseClient.auth.signOut();
+        state.emailAccount = null;
+        saveState();
+        syncAuthUI();
+        showToast('ログアウトしました');
+        return;
+      }
 
-      state.googleAccount = {
-        email: inputEmail.trim(),
-        name: state.myProfile.name
-      };
-      saveState();
-      syncAuthUI();
-      showToast('Googleアカウントと連携しました');
+      const email = prompt('ログイン用リンクを送るメールアドレスを入力してください');
+      if (!email || !email.trim()) return;
+
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email: email.trim(),
+        options: {
+          emailRedirectTo: window.location.href
+        }
+      });
+
+      if (error) {
+        showToast('メール送信に失敗しました：' + error.message);
+        return;
+      }
+      showToast('ログイン用メールを送信しました。受信箱を確認してください');
+    }
+
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        if (session && session.user) {
+          state.emailAccount = { email: session.user.email || 'ログイン済み' };
+        } else {
+          state.emailAccount = null;
+        }
+        saveState();
+        syncAuthUI();
+      });
     }
 
     function syncAuthUI() {
       const headerBtn = document.getElementById('headerAuthBtn');
-      const profileBtn = document.getElementById('profileGoogleBtn');
+      const profileBtn = document.getElementById('profileAuthBtn');
       const statusText = document.getElementById('accountStatusText');
 
-      if (state.googleAccount) {
-        headerBtn.textContent = '連携中';
+      if (state.emailAccount) {
+        headerBtn.textContent = 'ログイン中';
         headerBtn.classList.add('signed-in');
-        profileBtn.textContent = `Google連携中（${state.googleAccount.email}） / 解除`;
+        profileBtn.textContent = `ログイン中（${state.emailAccount.email}） / ログアウト`;
         statusText.textContent = supabaseClient
-          ? '接続モード：Supabase連携有効'
-          : '保存モード：ローカル保存＋Googleデモ連携中（Supabase未接続）';
+          ? '接続モード：Supabaseメール認証有効'
+          : '保存モード：ローカル確認モード（Supabase未接続）';
       } else {
-        headerBtn.textContent = 'Googleログイン';
+        headerBtn.textContent = 'メールログイン';
         headerBtn.classList.remove('signed-in');
-        profileBtn.textContent = 'Googleアカウントでログイン / 連携';
+        profileBtn.textContent = 'メールアドレスでログイン / 連携';
         statusText.textContent = supabaseClient
-          ? '接続モード：Supabase連携有効'
+          ? '接続モード：Supabaseメール認証有効（未ログイン）'
           : '保存モード：ブラウザ内保存（Supabase未接続）';
       }
     }
@@ -1762,7 +1798,7 @@
       const el = document.getElementById('toastMsg');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2800);
+      setTimeout(() => el.classList.remove('show'), 3000);
     }
 
     function isUserVisible(authorName) {
@@ -2136,7 +2172,7 @@
 
     function getBadgeHTML(isOfficial) {
       if (!isOfficial) return '';
-      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span class=\\'official-text-badge\\'>公式</span>'">`;
+      return `<img src="badge.png" alt="公式" class="official-badge" onerror="this.outerHTML='<span class=\'official-text-badge\'>公式</span>'">`;
     }
 
     function renderCircles() {
@@ -2298,13 +2334,9 @@
     function saveProfile() {
       state.myProfile.name = document.getElementById('editName').value.trim() || 'ゲスト';
       state.myProfile.bio = document.getElementById('editBio').value.trim();
-      if (state.googleAccount) {
-        state.googleAccount.name = state.myProfile.name;
-      }
       saveState();
 
       syncProfileUI();
-      syncAuthUI();
       document.getElementById('editForm').classList.remove('open');
       refreshAllViews();
       showToast('プロフィールを保存しました');
